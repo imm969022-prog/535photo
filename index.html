@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>535 Photo Studio PRO — Проект от 535</title>
+<title>535 PHOTO STUDIO PRO 2026</title>
 
 <style>
 
@@ -4035,7395 +4035,2496 @@ observer.observe(stage);
 
 setTimeout(()=>{
 
-    toast("Добро пожаловать в 535 Photo Studio PRO!");
+    toast("Добро пожаловать в 535 Photo Studio PRO 2026!");
 
 },500);
 
 </script>
-
-<!-- =====================================================
-     535 PHOTO STUDIO ULTRA AI
-     ДОПОЛНЕНИЕ ВЕРСИИ 2.0
-     Независимый проект от 535
-====================================================== -->
-
-<style>
-
-:root{
-    --ai-purple:#9867ff;
-    --ai-blue:#518cff;
-    --ai-green:#40e69b;
-    --ai-dark:#151720;
-    --ai-border:#343849;
-}
-
-#aiOpen{
-    background:linear-gradient(120deg,#6536cd,#365bd1);
-    border:1px solid #996cff;
-    color:white;
-    padding:10px 14px;
-    font-weight:700;
-    border-radius:9px;
-    white-space:nowrap;
-    box-shadow:0 0 20px #8855ff33;
-}
-
-#aiOpen:hover{
-    background:linear-gradient(120deg,#804bea,#4779ef);
-    box-shadow:0 0 22px #8555ff66;
-}
-
-#aiPanel{
-    position:fixed;
-    top:65px;
-    right:20px;
-    bottom:45px;
-    width:385px;
-    max-width:95vw;
-    background:#181b25;
-    border:1px solid #47445e;
-    border-radius:17px;
-    box-shadow:0 25px 90px #000b;
-    display:flex;
-    flex-direction:column;
-    overflow:hidden;
-    z-index:300;
-    transform:translateX(calc(100% + 40px));
-    opacity:0;
-    pointer-events:none;
-    transition:.28s;
-}
-
-#aiPanel.open{
-    transform:translateX(0);
-    opacity:1;
-    pointer-events:auto;
-}
-
-.ai-header{
-    background:
-        radial-gradient(circle at 0% 0%,#753aff44,transparent 65%),
-        #202333;
-    padding:17px;
-    border-bottom:1px solid #393b50;
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-.ai-logo{
-    width:47px;
-    height:47px;
-    background:linear-gradient(135deg,#b077ff,#3866f2);
-    border-radius:15px;
-    display:grid;
-    place-items:center;
-    font-size:26px;
-    font-weight:bold;
-    box-shadow:0 0 25px #8e5cff44;
-    flex-shrink:0;
-}
-
-.ai-title{
-    flex:1;
-}
-
-.ai-title b{
-    font-size:16px;
-    letter-spacing:.5px;
-}
-
-.ai-title small{
-    display:block;
-    color:#a9b5d2;
-    margin-top:5px;
-    font-size:11px;
-}
-
-.ai-close{
-    border:0;
-    background:transparent;
-    font-size:20px;
-    color:#adb6cd;
-}
-
-.ai-tabs{
-    display:flex;
-    padding:8px;
-    gap:5px;
-    background:#191c28;
-    border-bottom:1px solid #303448;
-}
-
-.ai-tabs button{
-    flex:1;
-    border:0;
-    background:transparent;
-    color:#a7b1cb;
-    font-size:12px;
-    padding:10px 3px;
-}
-
-.ai-tabs button.active{
-    color:white;
-    background:#39305a;
-    border-radius:8px;
-}
-
-.ai-page{
-    display:none;
-    min-height:0;
-    flex:1;
-    overflow:auto;
-    padding:13px;
-}
-
-.ai-page.active{
-    display:flex;
-    flex-direction:column;
-}
-
-#aiMessages{
-    flex:1;
-    overflow-y:auto;
-    padding-right:5px;
-    scroll-behavior:smooth;
-    min-height:120px;
-}
-
-.ai-message{
-    margin-bottom:15px;
-    display:flex;
-    gap:9px;
-    align-items:flex-start;
-}
-
-.ai-message.user{
-    flex-direction:row-reverse;
-}
-
-.ai-avatar{
-    width:29px;
-    height:29px;
-    display:grid;
-    place-items:center;
-    flex-shrink:0;
-    border-radius:9px;
-    background:#663ed2;
-    color:white;
-    font-size:15px;
-}
-
-.ai-message.user .ai-avatar{
-    background:#285b9c;
-}
-
-.ai-bubble{
-    padding:12px 13px;
-    color:#e9eaf4;
-    background:#252939;
-    border:1px solid #363b50;
-    border-radius:4px 14px 14px 14px;
-    font-size:13px;
-    line-height:1.6;
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-    max-width:88%;
-}
-
-.ai-message.user .ai-bubble{
-    background:#343068;
-    border-color:#5447a1;
-    border-radius:14px 4px 14px 14px;
-}
-
-.ai-message.success .ai-bubble{
-    background:#163a32;
-    border-color:#28654f;
-    color:#a7f5d4;
-}
-
-.ai-message.error .ai-bubble{
-    background:#452934;
-    color:#ffb4c7;
-    border-color:#69354a;
-}
-
-.ai-message.system .ai-bubble{
-    background:#222d45;
-    color:#bcd8ff;
-}
-
-.ai-quick{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    margin:10px 0;
-    max-height:112px;
-    overflow:auto;
-}
-
-.ai-quick button{
-    padding:8px 10px;
-    font-size:11px;
-    border-radius:20px;
-    background:#2a2c42;
-    border:1px solid #414467;
-    color:#c6d1ff;
-}
-
-.ai-quick button:hover{
-    background:#493a82;
-}
-
-.ai-inputbox{
-    background:#10131c;
-    border:1px solid #444b65;
-    border-radius:14px;
-    padding:10px;
-    position:relative;
-}
-
-.ai-inputbox:focus-within{
-    border-color:#9066ff;
-    box-shadow:0 0 0 3px #8754ff18;
-}
-
-#aiInput{
-    width:100%;
-    resize:none;
-    background:transparent;
-    border:0;
-    color:white;
-    outline:none;
-    font:inherit;
-    min-height:60px;
-    max-height:150px;
-    padding:5px;
-    line-height:1.5;
-}
-
-.ai-input-footer{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    margin-top:6px;
-}
-
-.ai-input-footer small{
-    color:#7e8aa7;
-    font-size:10px;
-}
-
-#aiSend{
-    background:linear-gradient(120deg,#8254ef,#4567eb);
-    color:white;
-    font-weight:700;
-    border:0;
-    padding:10px 15px;
-    border-radius:10px;
-}
-
-#aiStop{
-    color:#ffb0b0;
-    background:#512938;
-    display:none;
-}
-
-.ai-status{
-    padding:11px 14px;
-    background:#151822;
-    border-top:1px solid #323649;
-}
-
-.ai-status-line{
-    display:flex;
-    gap:8px;
-    align-items:center;
-    font-size:11px;
-    color:#a9b6d1;
-}
-
-.ai-dot{
-    width:8px;
-    height:8px;
-    background:#4adea1;
-    border-radius:50%;
-    box-shadow:0 0 10px #4adea166;
-}
-
-.ai-progress{
-    height:4px;
-    background:#30354a;
-    border-radius:10px;
-    overflow:hidden;
-    margin-top:9px;
-}
-
-#aiProgress{
-    width:0%;
-    height:100%;
-    background:linear-gradient(90deg,#7542ed,#56bfff);
-    transition:width .2s;
-}
-
-.ai-card{
-    background:#222637;
-    border:1px solid #373d55;
-    padding:13px;
-    border-radius:13px;
-    margin-bottom:12px;
-}
-
-.ai-card h4{
-    margin:0 0 12px;
-    font-size:14px;
-}
-
-.ai-card p{
-    font-size:12px;
-    color:#9ca9c8;
-    line-height:1.6;
-}
-
-.ai-card input:not([type=checkbox]),
-.ai-card textarea,
-.ai-card select{
-    width:100%;
-    background:#141825;
-    color:white;
-    border:1px solid #404863;
-    padding:11px;
-    border-radius:8px;
-    margin-bottom:9px;
-    font:inherit;
-}
-
-.ai-card textarea{
-    resize:vertical;
-}
-
-.ai-card button{
-    margin-top:7px;
-}
-
-.ai-action-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-}
-
-.ai-action-grid button{
-    background:#30364c;
-    padding:14px 6px;
-    border-color:#434c69;
-    font-size:12px;
-}
-
-.ai-action-grid button:hover{
-    background:#4b4383;
-}
-
-.ai-face{
-    padding:10px;
-    border:1px solid #3c4c54;
-    background:#203239;
-    border-radius:9px;
-    margin-bottom:8px;
-    color:#81efb8;
-    cursor:pointer;
-}
-
-.ai-face.selected{
-    border-color:#35fa94;
-    box-shadow:0 0 12px #35fa9422;
-}
-
-.ai-setting{
-    display:flex;
-    gap:10px;
-    align-items:center;
-    margin:13px 0;
-    font-size:12px;
-}
-
-.ai-setting input{
-    width:17px;
-    height:17px;
-}
-
-.ai-command{
-    border:1px solid #414865;
-    background:#292f43;
-    padding:12px;
-    border-radius:10px;
-    margin-bottom:8px;
-    overflow-wrap:anywhere;
-}
-
-.ai-command b{
-    color:#c7adff;
-}
-
-.ai-command small{
-    display:block;
-    color:#a1afd0;
-    line-height:1.5;
-    margin-top:6px;
-}
-
-.ai-info{
-    color:#8795b2;
-    font-size:11px;
-    line-height:1.7;
-    padding:10px;
-}
-
-#aiCursor{
-    position:fixed;
-    top:0;
-    left:0;
-    z-index:10000;
-    pointer-events:none;
-    display:none;
-    transition:transform .4s cubic-bezier(.2,.8,.2,1);
-    filter:drop-shadow(0 3px 5px #0008);
-}
-
-#aiCursor svg{
-    width:31px;
-    height:36px;
-}
-
-.ai-cursor-label{
-    position:absolute;
-    top:28px;
-    left:21px;
-    background:#814bea;
-    color:white;
-    padding:5px 9px;
-    border-radius:5px;
-    font-weight:bold;
-    font-size:10px;
-    white-space:nowrap;
-}
-
-.ai-click{
-    position:fixed;
-    pointer-events:none;
-    width:15px;
-    height:15px;
-    border:3px solid #a76fff;
-    border-radius:50%;
-    z-index:9999;
-    animation:aiClick .55s forwards;
-}
-
-@keyframes aiClick{
-    from{
-        transform:translate(-50%,-50%) scale(.2);
-        opacity:1;
-    }
-    to{
-        transform:translate(-50%,-50%) scale(5);
-        opacity:0;
-    }
-}
-
-#aiFaceOverlay{
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-    z-index:6;
-    overflow:hidden;
-}
-
-.ai-face-box{
-    position:absolute;
-    border:2px solid #45ff89;
-    background:#34ff7209;
-    box-shadow:0 0 17px #27ff6520;
-    border-radius:10px;
-    pointer-events:auto;
-    cursor:pointer;
-}
-
-.ai-face-box.selected{
-    border-color:#00ff6a;
-    box-shadow:0 0 0 2px #00ff6a44,
-               0 0 23px #00ff6a55;
-    background:#00ff6a13;
-}
-
-.ai-face-box span{
-    position:absolute;
-    top:-23px;
-    left:-2px;
-    padding:4px 7px;
-    background:#22d875;
-    border-radius:5px 5px 0 0;
-    color:#052813;
-    font-weight:700;
-    font-size:11px;
-    white-space:nowrap;
-}
-
-#aiActivity{
-    position:absolute;
-    left:15px;
-    top:15px;
-    background:#171929ed;
-    border:1px solid #665594;
-    border-radius:11px;
-    padding:13px 18px;
-    color:#d1c3ff;
-    z-index:8;
-    display:none;
-    font-size:12px;
-    pointer-events:none;
-}
-
-.ai-spinner{
-    display:inline-block;
-    width:13px;
-    height:13px;
-    border:2px solid #7670a8;
-    border-top-color:#cd9aff;
-    border-radius:50%;
-    animation:aiSpin .7s linear infinite;
-    vertical-align:middle;
-    margin-right:8px;
-}
-
-@keyframes aiSpin{
-    to{transform:rotate(360deg)}
-}
-
-@media(max-width:750px){
-
-    #aiPanel{
-        top:8px;
-        bottom:8px;
-        right:8px;
-        width:calc(100vw - 16px);
-        max-width:none;
-    }
-
-    #aiOpen{
-        padding:8px;
-        font-size:11px;
-    }
-}
-
-</style>
-
-<!-- ЧАТ АССИСТЕНТА -->
-
-<section id="aiPanel">
-
-    <div class="ai-header">
-
-        <div class="ai-logo">✦</div>
-
-        <div class="ai-title">
-            <b>535 AI ASSISTANT</b>
-            <small>Локальная обработка • Версия 2.0</small>
-        </div>
-
-        <button class="ai-close" id="aiClose">×</button>
-
-    </div>
-
-    <div class="ai-tabs">
-
-        <button class="active" data-page="chat">💬 Чат</button>
-
-        <button data-page="vision">👁 Анализ</button>
-
-        <button data-page="commands">✦ Команды</button>
-
-        <button data-page="settings">⚙</button>
-
-    </div>
-
-    <!-- ЧАТ -->
-
-    <div class="ai-page active" id="aiPage-chat">
-
-        <div id="aiMessages"></div>
-
-        <div class="ai-quick" id="aiQuick"></div>
-
-        <div class="ai-inputbox">
-
-            <textarea id="aiInput"
-            placeholder="Что сделать с фотографией?"></textarea>
-
-            <div class="ai-input-footer">
-
-                <small>Enter — отправить</small>
-
-                <button id="aiStop">Стоп</button>
-
-                <button id="aiSend">Выполнить ➤</button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- АНАЛИЗ -->
-
-    <div class="ai-page" id="aiPage-vision">
-
-        <div class="ai-card">
-
-            <h4>🧠 Компьютерное зрение</h4>
-
-            <p>
-                Нейросеть анализирует содержимое активного слоя.
-            </p>
-
-            <div class="ai-action-grid">
-
-                <button data-ai="найди лица">👤 Найти лица</button>
-
-                <button data-ai="раздели на слои">📚 Создать слои</button>
-
-                <button data-ai="выдели человека">🧍 Человек</button>
-
-                <button data-ai="выдели собаку">🐕 Собака</button>
-
-                <button data-ai="выдели кошку">🐈 Кошка</button>
-
-                <button data-ai="выдели машину">🚗 Машина</button>
-
-            </div>
-
-        </div>
-
-        <div class="ai-card">
-
-            <h4>Обнаруженные лица</h4>
-
-            <div id="aiFacesList">
-                <p>Анализ ещё не проводился.</p>
-            </div>
-
-            <button class="full" id="aiHideFaces">
-                Скрыть выделение
-            </button>
-
-        </div>
-
-        <div class="ai-card">
-
-            <h4>✨ Портретная обработка</h4>
-
-            <div class="ai-action-grid">
-
-                <button data-ai="убери морщинки">Смягчить кожу</button>
-
-                <button data-ai="сделай красиво">Автоулучшение</button>
-
-                <button data-ai="повысь резкость">Резкость</button>
-
-                <button data-ai="сделай ярче">Осветлить</button>
-
-            </div>
-
-            <p>Интенсивность сглаживания</p>
-
-            <input id="aiBeauty" type="range"
-            min="10" max="90" value="45">
-
-        </div>
-
-        <div class="ai-card">
-
-            <h4>🌄 Задний фон</h4>
-
-            <input type="color" id="aiBgColor" value="#1686ff">
-
-            <button class="primary full" id="aiApplyBackground">
-                Заменить цвет фона
-            </button>
-
-            <div class="ai-action-grid">
-
-                <button data-ai="удали фон">Удалить</button>
-
-                <button data-ai="размой фон">Размыть</button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- КОМАНДЫ -->
-
-    <div class="ai-page" id="aiPage-commands">
-
-        <div class="ai-card">
-
-            <h4>Создание своей команды</h4>
-
-            <p>
-                Создайте собственный сценарий из поддерживаемых действий.
-            </p>
-
-            <input id="aiCustomName"
-            placeholder="Например: Мой стиль">
-
-            <textarea id="aiCustomCode" rows="5"
-            placeholder="Сделай ярче
-Повысь контраст
-Сделай фон синим"></textarea>
-
-            <button id="aiSaveCommand" class="primary full">
-                ＋ Сохранить команду
-            </button>
-
-        </div>
-
-        <div class="ai-card">
-
-            <h4>Мои команды</h4>
-
-            <div id="aiCustomList"></div>
-
-        </div>
-
-        <div class="ai-card">
-
-            <h4>Доступные примеры</h4>
-
-            <div id="aiExamples"></div>
-
-        </div>
-
-    </div>
-
-    <!-- НАСТРОЙКИ -->
-
-    <div class="ai-page" id="aiPage-settings">
-
-        <div class="ai-card">
-
-            <h4>Настройки ассистента</h4>
-
-            <label class="ai-setting">
-                <input type="checkbox" id="aiShowCursor" checked>
-                Показывать курсор ИИ
-            </label>
-
-            <label class="ai-setting">
-                <input type="checkbox" id="aiFastMode">
-                Быстрый режим без анимаций
-            </label>
-
-            <label class="ai-setting">
-                <input type="checkbox" id="aiSaveHistory" checked>
-                Сохранять историю команд
-            </label>
-
-            <label class="ai-setting">
-                <input type="checkbox" id="aiShowBoxes" checked>
-                Зелёная рамка вокруг лиц
-            </label>
-
-            <button class="full" id="aiLoadModels">
-                Загрузить нейросети
-            </button>
-
-            <button class="full" id="aiClearChat">
-                Очистить историю
-            </button>
-
-        </div>
-
-        <div class="ai-card">
-
-            <h4>Состояние моделей</h4>
-
-            <p id="aiFaceModel">
-                ○ Обнаружение лиц — не загружено
-            </p>
-
-            <p id="aiSegmentModel">
-                ○ Сегментация — не загружена
-            </p>
-
-        </div>
-
-        <div class="ai-card">
-
-            <h4>О программе</h4>
-
-            <p>
-                535 PHOTO STUDIO ULTRA AI<br><br>
-                Независимый проект от 535.<br>
-                Не настоящий Adobe Photoshop.<br><br>
-                Использует локальные модели компьютерного зрения.
-                Не является генеративной языковой моделью.
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="ai-status">
-
-        <div class="ai-status-line">
-
-            <div class="ai-dot"></div>
-
-            <span id="aiStatus">Готов к работе</span>
-
-        </div>
-
-        <div class="ai-progress">
-
-            <div id="aiProgress"></div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- КУРСОР АССИСТЕНТА -->
-
-<div id="aiCursor">
-
-    <svg viewBox="0 0 30 36">
-
-        <path
-        d="M3 2 L3 28 L10 21 L15 33 L21 30 L16 19 L26 19 Z"
-        fill="#08090b"
-        stroke="#ffffff"
-        stroke-width="1.8"
-        stroke-linejoin="round"/>
-
-    </svg>
-
-    <div class="ai-cursor-label">535 AI</div>
-
-</div>
-
 <script>
-
-(()=>{
+(function install535MagicWand(){
 
 "use strict";
 
-// =====================================================
-// БАЗОВЫЕ НАСТРОЙКИ
-// =====================================================
+// 535_WAND_2026
 
-const A=id=>document.getElementById(id);
+const E=id=>document.getElementById(id);
 
-const panel=A("aiPanel");
+document.title="535 PHOTO STUDIO PRO 2026";
 
-let busy=false;
+const title=document.querySelector(".brand b");
 
-let stopped=false;
+if(title){
 
-let faces=[];
-
-let faceSource=null;
-
-let selectedFace=-1;
-
-let visionLibrary=null;
-
-let visionFiles=null;
-
-let faceDetector=null;
-
-let segmenter=null;
-
-let lastSegmentation=null;
-
-let lastSegmentSource=null;
-
-let customCommands={};
-
-let commandHistory=[];
-
-const VERSION="0.10.14";
-
-const FACE_MODEL=
-"https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
-
-const SEGMENT_MODEL=
-"https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/1/deeplab_v3.tflite";
-
-const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-
-function normalize(text){
-
-    return String(text)
-        .toLowerCase()
-        .replace(/ё/g,"е")
-        .replace(/\s+/g," ")
-        .trim();
+    title.textContent="PHOTO STUDIO PRO 2026";
 }
 
-function storageGet(key,fallback){
+const subtitle=document.querySelector(".brand small");
 
-    try{
+if(subtitle){
 
-        const raw=localStorage.getItem(key);
+    subtitle.textContent=
 
-        return raw?JSON.parse(raw):fallback;
+        "Не настоящий Photoshop • Проект от 535";
+}
 
-    }catch{
+// ============================================================
+// СТИЛИ
+// ============================================================
 
-        return fallback;
+const style=document.createElement("style");
+
+style.textContent=`
+
+:root{
+    --panel:#292929;
+    --panel2:#353535;
+    --line:#454545;
+    --bg:#171717;
+    --accent:#4098ff;
+}
+
+.top{
+    background:#262626;
+}
+
+.options{
+    background:#303030;
+}
+
+.sidebar,.tools{
+    background:#292929;
+}
+
+.document-tabs{
+    background:#202020;
+}
+
+.document{
+    background:#353535;
+}
+
+#stage{
+    background-color:#1d1d1d;
+    background-image:none;
+}
+
+.w535-tool{
+    font-size:21px;
+}
+
+.w535-tool.active{
+    background:#235b94;
+    border-color:#529fee;
+}
+
+#w535Panel{
+    display:none;
+    background:#2d2d2d;
+    border-bottom:1px solid #111;
+    padding:7px 10px;
+    gap:9px;
+    align-items:center;
+    overflow-x:auto;
+    white-space:nowrap;
+    min-height:46px;
+    flex-shrink:0;
+}
+
+#w535Panel.open{
+    display:flex;
+}
+
+#w535Panel button{
+    padding:7px 10px;
+    border-radius:5px;
+    flex-shrink:0;
+    font-size:12px;
+}
+
+#w535Panel label{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:12px;
+}
+
+#w535Panel input[type=number]{
+    width:65px;
+    padding:6px;
+}
+
+#w535Panel select{
+    padding:7px;
+    width:155px;
+}
+
+.w535-blue{
+    background:#2268b6;
+    color:#fff;
+    border-color:#388ce8;
+}
+
+.w535-red{
+    color:#ffb3b3;
+    background:#542f35;
+    border-color:#80404b;
+}
+
+.w535-mode{
+    display:flex;
+    gap:3px;
+}
+
+.w535-mode button{
+    width:32px;
+    height:31px;
+    font-size:17px!important;
+    padding:0!important;
+}
+
+.w535-mode button.active{
+    background:#286bb2;
+    border-color:#6eb3ff;
+}
+
+#w535Info{
+    padding:10px;
+    background:#202a36;
+    color:#afceef;
+    font-size:11px;
+    line-height:1.6;
+    border:1px solid #394e67;
+    border-radius:7px;
+}
+
+#w535Settings .field{
+    margin-bottom:15px;
+}
+
+#w535Settings p{
+    color:#aeb8c7;
+    line-height:1.55;
+    font-size:12px;
+}
+
+#w535Settings .check{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:12px 0;
+    font-size:12px;
+}
+
+#w535Settings .check input{
+    width:16px;
+    height:16px;
+}
+
+#w535Settings .full{
+    margin-top:7px;
+}
+
+#w535Settings .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    margin-top:12px;
+}
+
+#w535Settings .grid button{
+    padding:9px 5px;
+    font-size:11px;
+}
+
+#w535Settings h3{
+    font-weight:600;
+}
+
+#w535PreviewColor{
+    width:27px;
+    height:23px;
+    background:transparent;
+    border:1px solid #777;
+    border-radius:4px;
+}
+
+#w535Overlay{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:5;
+}
+
+#w535Processing{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:13px 19px;
+    background:#151c29eb;
+    border:1px solid #447cb7;
+    color:#c1ddff;
+    border-radius:10px;
+    z-index:10;
+    pointer-events:none;
+    display:none;
+}
+
+.w535-selected-info{
+    font-size:11px;
+    color:#8ebdff;
+}
+
+#wand535QuickClose{
+    display:none;
+}
+
+@media(max-width:800px){
+
+    #w535Panel{
+        min-height:45px;
+        padding:6px;
+    }
+
+    #w535Panel button{
+        padding:8px 10px;
+    }
+
+    #w535Settings .grid button{
+        font-size:12px;
+        padding:12px 5px;
+    }
+
+    #wand535QuickClose{
+        display:inline-block;
+    }
+
+    .tool{
+        min-height:39px;
     }
 }
 
-function storageSet(key,value){
+`;
 
-    try{
+document.head.appendChild(style);
 
-        localStorage.setItem(key,JSON.stringify(value));
+// ============================================================
+// ЛЕВАЯ ПАНЕЛЬ ИНСТРУМЕНТОВ
+// ============================================================
 
-    }catch{}
+const wandButton=document.createElement("button");
+
+wandButton.className="tool w535-tool";
+
+wandButton.dataset.tool="magicWand";
+
+wandButton.title="Волшебная палочка (W)";
+
+wandButton.innerHTML="🪄<small>W</small>";
+
+const magicEraserButton=document.createElement("button");
+
+magicEraserButton.className="tool w535-tool";
+
+magicEraserButton.dataset.tool="magicEraser";
+
+magicEraserButton.title="Волшебный ластик (Shift+W)";
+
+magicEraserButton.innerHTML="✧<small>W</small>";
+
+const selectToolButton=document.querySelector(
+
+    '[data-tool="select"]'
+);
+
+if(selectToolButton){
+
+    selectToolButton.after(wandButton);
+
+    wandButton.after(magicEraserButton);
+
+}else{
+
+    E("toolList").append(
+
+        wandButton,magicEraserButton
+    );
 }
 
-customCommands=storageGet("535-ai-custom",{});
+// ============================================================
+// ВЕРХНЯЯ ПАНЕЛЬ
+// ============================================================
 
-commandHistory=storageGet("535-ai-history",[]);
+const wandToolbar=document.createElement("div");
 
-if(!customCommands||typeof customCommands!=="object"){
+wandToolbar.id="w535Panel";
 
-    customCommands={};
+wandToolbar.innerHTML=`
+
+    <div class="w535-mode">
+
+        <button class="active" data-mode="new"
+        title="Новое выделение">□</button>
+
+        <button data-mode="add"
+        title="Добавить к выделению">＋</button>
+
+        <button data-mode="subtract"
+        title="Вычесть из выделения">−</button>
+
+        <button data-mode="intersect"
+        title="Пересечение">⊞</button>
+
+    </div>
+
+    <label>
+
+        Допуск
+
+        <input type="number" id="w535Tolerance"
+        min="0" max="255" value="32">
+
+    </label>
+
+    <label>
+
+        <input type="checkbox" id="w535Contiguous" checked>
+
+        Смежные
+
+    </label>
+
+    <label>
+
+        <input type="checkbox" id="w535Smooth" checked>
+
+        Сглаживание
+
+    </label>
+
+    <label>
+
+        <input type="checkbox" id="w535AllLayers">
+
+        Все слои
+
+    </label>
+
+    <button id="w535DeleteTop" class="w535-red">
+        Удалить
+    </button>
+
+    <button id="w535InvertTop">
+        Инверсия
+    </button>
+
+    <button id="w535DeselectTop">
+        Снять
+    </button>
+
+    <button id="w535NewLayerTop" class="w535-blue">
+        На новый слой
+    </button>
+
+    <span class="w535-selected-info"
+    id="w535Count">0 пикселей</span>
+
+`;
+
+document.querySelector(".options").after(wandToolbar);
+
+// ============================================================
+// БОКОВАЯ ПАНЕЛЬ НАСТРОЕК
+// ============================================================
+
+const wandSettings=document.createElement("div");
+
+wandSettings.id="w535Settings";
+
+wandSettings.className="section";
+
+wandSettings.innerHTML=`
+
+    <h3>
+
+        🪄 Выделение по цвету
+
+        <span id="w535PreviewColor"></span>
+
+    </h3>
+
+    <div class="field">
+
+        <label>
+
+            Допуск цвета
+
+            <output id="w535ToleranceValue">32</output>
+
+        </label>
+
+        <input id="w535ToleranceRange"
+        type="range"
+        min="0" max="255" value="32">
+
+    </div>
+
+    <div class="field">
+
+        <label>Режим выделения</label>
+
+        <select id="w535ModeSelect">
+
+            <option value="new">
+                Новое выделение
+            </option>
+
+            <option value="add">
+                Добавить
+            </option>
+
+            <option value="subtract">
+                Вычесть
+            </option>
+
+            <option value="intersect">
+                Пересечение
+            </option>
+
+        </select>
+
+    </div>
+
+    <label class="check">
+
+        <input id="w535Auto"
+        type="checkbox">
+
+        Удалять сразу при нажатии
+
+    </label>
+
+    <label class="check">
+
+        <input id="w535Tint"
+        type="checkbox">
+
+        Показывать цветную маску
+
+    </label>
+
+    <div class="field">
+
+        <label>Цвет маски</label>
+
+        <input type="color"
+        id="w535TintColor"
+        value="#ff3355">
+
+    </div>
+
+    <div class="field">
+
+        <label>Цвет заливки</label>
+
+        <input type="color"
+        id="w535FillColor"
+        value="#2685ff">
+
+    </div>
+
+    <div class="grid">
+
+        <button id="w535Delete" class="w535-red">
+            Удалить
+        </button>
+
+        <button id="w535Fill">
+            Залить
+        </button>
+
+        <button id="w535Invert">
+            Инверсия
+        </button>
+
+        <button id="w535SelectAll">
+            Выделить всё
+        </button>
+
+        <button id="w535Expand">
+            Расширить
+        </button>
+
+        <button id="w535Contract">
+            Сжать
+        </button>
+
+        <button id="w535Feather">
+            Растушёвка
+        </button>
+
+        <button id="w535Deselect">
+            Снять
+        </button>
+
+    </div>
+
+    <button class="w535-blue full"
+    id="w535NewLayer">
+
+        ⧉ Выделенное на новый слой
+
+    </button>
+
+    <button class="full" id="w535CutLayer">
+
+        ✂ Вырезать на новый слой
+
+    </button>
+
+    <button class="full" id="w535RemoveWhite">
+
+        Удалить белый цвет
+
+    </button>
+
+    <button class="full" id="w535RemoveBlack">
+
+        Удалить чёрный цвет
+
+    </button>
+
+    <div id="w535Info" style="margin-top:12px">
+
+        Нажмите W или выберите волшебную
+        палочку на панели инструментов.
+
+    </div>
+
+    <p>
+
+        Shift — добавить область.<br>
+        Alt — вычесть область.<br>
+        Delete — удалить цвет.<br>
+        Ctrl+D — снять выделение.
+
+    </p>
+
+`;
+
+const sidebar=E("sidebar");
+
+sidebar.appendChild(wandSettings);
+
+// ============================================================
+// СОСТОЯНИЕ ВЫДЕЛЕНИЯ
+// ============================================================
+
+let magicActive=false;
+
+let magicEraser=false;
+
+let magicMask=null;
+
+let maskWidth=0;
+
+let maskHeight=0;
+
+let selectionMode="new";
+
+let selectedPixels=0;
+
+let maskCanvas=null;
+
+let maskTintCanvas=null;
+
+let maskRevision=0;
+
+let overlayRevision=-1;
+
+let overlayKey="";
+
+let working=false;
+
+let antsFrame=0;
+
+let processingToken=0;
+
+let cachedOverlay=null;
+
+let edgePixels=null;
+
+let edgeWidth=0;
+
+let edgeHeight=0;
+
+let lastAnimation=0;
+
+let animationHandle=0;
+
+// ============================================================
+// ПРОЗРАЧНЫЙ ХОЛСТ ПОВЕРХ ИЗОБРАЖЕНИЯ
+// ============================================================
+
+const selectionOverlay=document.createElement("canvas");
+
+selectionOverlay.id="w535Overlay";
+
+stage.appendChild(selectionOverlay);
+
+const overlayContext=selectionOverlay.getContext("2d");
+
+const processing=document.createElement("div");
+
+processing.id="w535Processing";
+
+processing.textContent="Обработка выделения…";
+
+stage.appendChild(processing);
+
+function showProcessing(text){
+
+    processing.textContent=text;
+
+    processing.style.display="block";
 }
 
-if(!Array.isArray(commandHistory)){
+function hideProcessing(){
 
-    commandHistory=[];
+    processing.style.display="none";
 }
 
-// =====================================================
-// ИНТЕРФЕЙС
-// =====================================================
+function hasMask(){
 
-document.title="535 PHOTO STUDIO ULTRA AI — Проект от 535";
+    return magicMask!==null&&
 
-const brand=document.querySelector(".brand b");
+        maskWidth===W&&
 
-if(brand){
+        maskHeight===H&&
 
-    brand.textContent="PHOTO STUDIO ULTRA AI";
+        magicMask.length===W*H;
 }
 
-const openButton=document.createElement("button");
+function checkMask(){
 
-openButton.id="aiOpen";
+    if(!hasMask()){
 
-openButton.textContent="✦ 535 AI";
+        toast("Сначала выделите область палочкой");
 
-const header=document.querySelector(".top");
-
-header.insertBefore(openButton,header.lastElementChild);
-
-openButton.onclick=()=>{
-
-    panel.classList.toggle("open");
-
-    if(panel.classList.contains("open")){
-
-        A("aiInput").focus();
+        return false;
     }
+
+    return true;
+}
+
+function tolerance(){
+
+    return Math.max(
+
+        0,
+
+        Math.min(
+
+            255,
+
+            Math.round(
+
+                Number(E("w535Tolerance").value)||0
+            )
+        )
+    );
+}
+
+function updateTolerance(value){
+
+    const number=Math.max(
+
+        0,
+
+        Math.min(255,Math.round(Number(value)||0))
+    );
+
+    E("w535Tolerance").value=number;
+
+    E("w535ToleranceRange").value=number;
+
+    E("w535ToleranceValue").textContent=number;
+}
+
+E("w535Tolerance").onchange=()=>{
+
+    updateTolerance(E("w535Tolerance").value);
 };
 
-A("aiClose").onclick=()=>panel.classList.remove("open");
+E("w535ToleranceRange").oninput=()=>{
 
-const overlay=document.createElement("div");
+    updateTolerance(E("w535ToleranceRange").value);
+};
 
-overlay.id="aiFaceOverlay";
+function setMode(mode){
 
-stage.appendChild(overlay);
+    selectionMode=mode;
 
-const activity=document.createElement("div");
+    E("w535ModeSelect").value=mode;
 
-activity.id="aiActivity";
+    wandToolbar.querySelectorAll("[data-mode]")
 
-stage.appendChild(activity);
+        .forEach(button=>{
 
-function page(name){
+            button.classList.toggle(
 
-    document.querySelectorAll(".ai-tabs button").forEach(button=>{
+                "active",
 
-        button.classList.toggle(
-            "active",
-            button.dataset.page===name
-        );
-    });
-
-    document.querySelectorAll(".ai-page").forEach(element=>{
-
-        element.classList.toggle(
-            "active",
-            element.id==="aiPage-"+name
-        );
-    });
+                button.dataset.mode===mode
+            );
+        });
 }
 
-document.querySelectorAll(".ai-tabs button").forEach(button=>{
+wandToolbar.querySelectorAll("[data-mode]")
 
-    button.onclick=()=>page(button.dataset.page);
-});
+    .forEach(button=>{
 
-function message(text,type="assistant"){
+        button.onclick=()=>setMode(button.dataset.mode);
+    });
 
-    const item=document.createElement("div");
+E("w535ModeSelect").onchange=event=>{
 
-    item.className="ai-message "+type;
+    setMode(event.target.value);
+};
 
-    const avatar=document.createElement("div");
+// ============================================================
+// ВКЛЮЧЕНИЕ ИНСТРУМЕНТА
+// ============================================================
 
-    avatar.className="ai-avatar";
+function activateMagic(eraser=false){
 
-    avatar.textContent=type==="user"?"Я":"✦";
+    if(drawing)return;
 
-    const bubble=document.createElement("div");
+    magicActive=true;
 
-    bubble.className="ai-bubble";
+    magicEraser=eraser;
 
-    bubble.textContent=text;
+    tool=eraser?"magicEraser":"magicWand";
 
-    item.append(avatar,bubble);
+    selection=null;
 
-    A("aiMessages").appendChild(item);
+    E("toolName").textContent=
 
-    A("aiMessages").scrollTop=A("aiMessages").scrollHeight;
+        eraser?"Волшебный ластик":"Волшебная палочка";
+
+    document.querySelectorAll(".tool").forEach(button=>{
+
+        button.classList.remove("active");
+    });
+
+    if(eraser){
+
+        magicEraserButton.classList.add("active");
+
+    }else{
+
+        wandButton.classList.add("active");
+    }
+
+    wandToolbar.classList.add("open");
+
+    view.style.cursor="crosshair";
+
+    E("w535Info").textContent=eraser
+
+        ?"Нажмите на цвет для мгновенного удаления."
+
+        :"Нажмите на нужный цвет в изображении.";
+
+    render();
+
+    redrawMagicOverlay();
 }
 
-function status(text,progress=0){
+wandButton.onclick=()=>activateMagic(false);
 
-    A("aiStatus").textContent=text;
+magicEraserButton.onclick=()=>activateMagic(true);
 
-    A("aiProgress").style.width=
-        Math.max(0,Math.min(100,progress))+"%";
+const oldSetTool535=setTool;
 
-    activity.replaceChildren();
+setTool=function(id){
 
-    const spinner=document.createElement("span");
+    if(id==="magicWand"){
 
-    spinner.className="ai-spinner";
+        activateMagic(false);
 
-    activity.append(
-        spinner,
-        document.createTextNode(text)
+        return;
+    }
+
+    if(id==="magicEraser"){
+
+        activateMagic(true);
+
+        return;
+    }
+
+    magicActive=false;
+
+    magicEraser=false;
+
+    processingToken++;
+
+    wandToolbar.classList.remove("open");
+
+    clearMagicMask();
+
+    oldSetTool535(id);
+};
+
+// ============================================================
+// АЛГОРИТМ ВЫДЕЛЕНИЯ ПО ЦВЕТУ
+// ============================================================
+
+function createColorMask(image,x,y,limit,contiguous){
+
+    const width=image.width;
+
+    const height=image.height;
+
+    const count=width*height;
+
+    const pixels=image.data;
+
+    const offset=(y*width+x)*4;
+
+    const targetRed=pixels[offset];
+
+    const targetGreen=pixels[offset+1];
+
+    const targetBlue=pixels[offset+2];
+
+    const targetAlpha=pixels[offset+3];
+
+    const result=new Uint8ClampedArray(count);
+
+    const maxDistance=limit*limit*3;
+
+    function matches(index){
+
+        const position=index*4;
+
+        const alpha=pixels[position+3];
+
+        if(Math.abs(alpha-targetAlpha)>limit){
+
+            return false;
+        }
+
+        if(targetAlpha===0&&alpha===0){
+
+            return true;
+        }
+
+        const dr=pixels[position]-targetRed;
+
+        const dg=pixels[position+1]-targetGreen;
+
+        const db=pixels[position+2]-targetBlue;
+
+        return dr*dr+dg*dg+db*db<=maxDistance;
+    }
+
+    if(!contiguous){
+
+        for(let i=0;i<count;i++){
+
+            if(matches(i)){
+
+                result[i]=255;
+            }
+        }
+
+        return result;
+    }
+
+    const visited=new Uint8Array(count);
+
+    const queue=new Int32Array(count);
+
+    let read=0;
+
+    let write=0;
+
+    function enqueue(index){
+
+        if(visited[index])return;
+
+        visited[index]=1;
+
+        if(matches(index)){
+
+            queue[write++]=index;
+
+            result[index]=255;
+        }
+    }
+
+    enqueue(y*width+x);
+
+    while(read<write){
+
+        const index=queue[read++];
+
+        const column=index%width;
+
+        if(column>0){
+
+            enqueue(index-1);
+        }
+
+        if(column<width-1){
+
+            enqueue(index+1);
+        }
+
+        if(index>=width){
+
+            enqueue(index-width);
+        }
+
+        if(index<count-width){
+
+            enqueue(index+width);
+        }
+    }
+
+    return result;
+}
+
+// ============================================================
+// СЛОЖЕНИЕ И ВЫЧИТАНИЕ ВЫДЕЛЕНИЙ
+// ============================================================
+
+function combineMasks(previous,next,mode){
+
+    if(!previous||mode==="new"){
+
+        return next;
+    }
+
+    const result=new Uint8ClampedArray(next.length);
+
+    for(let i=0;i<next.length;i++){
+
+        if(mode==="add"){
+
+            result[i]=Math.max(previous[i],next[i]);
+
+        }else if(mode==="subtract"){
+
+            result[i]=Math.max(
+
+                0,previous[i]-next[i]
+            );
+
+        }else if(mode==="intersect"){
+
+            result[i]=Math.min(previous[i],next[i]);
+
+        }else{
+
+            result[i]=next[i];
+        }
+    }
+
+    return result;
+}
+
+// ============================================================
+// СГЛАЖИВАНИЕ КРАЁВ
+// ============================================================
+
+function smoothSelection(mask){
+
+    const result=new Uint8ClampedArray(mask.length);
+
+    for(let y=0;y<H;y++){
+
+        for(let x=0;x<W;x++){
+
+            const i=y*W+x;
+
+            const center=mask[i];
+
+            const left=x>0?mask[i-1]:center;
+
+            const right=x<W-1?mask[i+1]:center;
+
+            const top=y>0?mask[i-W]:center;
+
+            const bottom=y<H-1?mask[i+W]:center;
+
+            result[i]=Math.round(
+
+                (
+
+                    center*4+
+
+                    left+
+
+                    right+
+
+                    top+
+
+                    bottom
+
+                )/8
+            );
+        }
+    }
+
+    return result;
+}
+
+// ============================================================
+// СОЗДАНИЕ МАСКИ ПРОЗРАЧНОСТИ
+// ============================================================
+
+function buildMaskCanvas(){
+
+    if(!hasMask())return;
+
+    maskCanvas=makeCanvas(W,H);
+
+    const c=maskCanvas.getContext("2d");
+
+    const image=c.createImageData(W,H);
+
+    const d=image.data;
+
+    selectedPixels=0;
+
+    for(let i=0;i<magicMask.length;i++){
+
+        const offset=i*4;
+
+        d[offset]=255;
+
+        d[offset+1]=255;
+
+        d[offset+2]=255;
+
+        d[offset+3]=magicMask[i];
+
+        if(magicMask[i]>0){
+
+            selectedPixels++;
+        }
+    }
+
+    c.putImageData(image,0,0);
+
+    maskTintCanvas=null;
+
+    const percent=(
+
+        selectedPixels/(W*H)*100
+
+    ).toFixed(2);
+
+    E("w535Count").textContent=
+
+        selectedPixels.toLocaleString("ru-RU")+
+
+        " px";
+
+    E("w535Info").textContent=
+
+        "Выделено пикселей: "+
+
+        selectedPixels.toLocaleString("ru-RU")+
+
+        ". Область: "+percent+"%.";
+
+    maskRevision++;
+}
+
+function setMagicMask(mask){
+
+    if(!mask){
+
+        clearMagicMask();
+
+        return;
+    }
+
+    magicMask=mask;
+
+    maskWidth=W;
+
+    maskHeight=H;
+
+    buildMaskCanvas();
+
+    if(!selectedPixels){
+
+        clearMagicMask();
+
+        return;
+    }
+
+    redrawMagicOverlay();
+}
+
+function clearMagicMask(){
+
+    magicMask=null;
+
+    maskCanvas=null;
+
+    maskTintCanvas=null;
+
+    cachedOverlay=null;
+
+    edgePixels=null;
+
+    maskWidth=0;
+
+    maskHeight=0;
+
+    selectedPixels=0;
+
+    maskRevision++;
+
+    E("w535Count").textContent="0 пикселей";
+
+    overlayContext.clearRect(
+
+        0,0,
+
+        selectionOverlay.width,
+
+        selectionOverlay.height
     );
 
-    activity.style.display=busy?"block":"none";
-}
+    if(animationHandle){
 
-function checkStop(){
+        cancelAnimationFrame(animationHandle);
 
-    if(stopped){
-
-        throw new Error("Выполнение остановлено.");
+        animationHandle=0;
     }
 }
 
-// =====================================================
-// КУРСОР В СТИЛЕ LINUX
-// =====================================================
+// ============================================================
+// АНИМИРОВАННАЯ ГРАНИЦА ВЫДЕЛЕНИЯ
+// ============================================================
 
-async function cursor(x,y,click=true){
+function calculateEdges(){
+
+    if(!hasMask()||!maskCanvas)return;
+
+    const width=Math.max(1,stage.clientWidth);
+
+    const height=Math.max(1,stage.clientHeight);
+
+    selectionOverlay.width=width;
+
+    selectionOverlay.height=height;
+
+    edgeWidth=width;
+
+    edgeHeight=height;
+
+    const temp=makeCanvas(width,height);
+
+    const c=temp.getContext("2d");
+
+    c.imageSmoothingEnabled=true;
+
+    c.drawImage(
+
+        maskCanvas,
+
+        panX,panY,
+
+        W*zoom,H*zoom
+    );
+
+    const pixels=c.getImageData(
+
+        0,0,width,height
+    ).data;
+
+    const edges=[];
+
+    function selected(index){
+
+        return pixels[index*4+3]>=128;
+    }
+
+    for(let y=0;y<height;y++){
+
+        for(let x=0;x<width;x++){
+
+            const i=y*width+x;
+
+            if(!selected(i))continue;
+
+            if(
+
+                x===0||
+
+                y===0||
+
+                x===width-1||
+
+                y===height-1||
+
+                !selected(i-1)||
+
+                !selected(i+1)||
+
+                !selected(i-width)||
+
+                !selected(i+width)
+
+            ){
+
+                edges.push(i);
+            }
+        }
+    }
+
+    edgePixels=Uint32Array.from(edges);
+
+    cachedOverlay=overlayContext.createImageData(
+
+        width,height
+    );
+
+    if(E("w535Tint").checked){
+
+        const color=parseInt(
+
+            E("w535TintColor").value.slice(1),16
+        );
+
+        const r=(color>>16)&255;
+
+        const g=(color>>8)&255;
+
+        const b=color&255;
+
+        const output=cachedOverlay.data;
+
+        for(let i=0;i<width*height;i++){
+
+            const index=i*4;
+
+            if(pixels[index+3]>0){
+
+                output[index]=r;
+
+                output[index+1]=g;
+
+                output[index+2]=b;
+
+                output[index+3]=
+
+                    pixels[index+3]*.35;
+            }
+        }
+    }
+
+    overlayRevision=maskRevision;
+
+    overlayKey=[
+
+        width,height,panX,panY,zoom,
+
+        E("w535Tint").checked,
+
+        E("w535TintColor").value
+
+    ].join(":");
+}
+
+function renderAnts(time){
+
+    animationHandle=0;
+
+    if(!hasMask()||!magicActive)return;
+
+    if(time-lastAnimation>=120){
+
+        lastAnimation=time;
+
+        antsFrame=(antsFrame+1)%12;
+
+        if(cachedOverlay&&edgePixels){
+
+            const d=cachedOverlay.data;
+
+            for(let n=0;n<edgePixels.length;n++){
+
+                const i=edgePixels[n];
+
+                const x=i%edgeWidth;
+
+                const y=Math.floor(i/edgeWidth);
+
+                const color=(
+
+                    (x+y+antsFrame)%12
+
+                )<6?255:0;
+
+                const offset=i*4;
+
+                d[offset]=color;
+
+                d[offset+1]=color;
+
+                d[offset+2]=color;
+
+                d[offset+3]=255;
+            }
+
+            overlayContext.putImageData(
+
+                cachedOverlay,0,0
+            );
+        }
+    }
+
+    animationHandle=requestAnimationFrame(renderAnts);
+}
+
+function redrawMagicOverlay(){
+
+    if(!magicActive||!hasMask()){
+
+        overlayContext.clearRect(
+
+            0,0,
+
+            selectionOverlay.width,
+
+            selectionOverlay.height
+        );
+
+        return;
+    }
+
+    const key=[
+
+        Math.max(1,stage.clientWidth),
+
+        Math.max(1,stage.clientHeight),
+
+        panX,panY,zoom,
+
+        E("w535Tint").checked,
+
+        E("w535TintColor").value
+
+    ].join(":");
 
     if(
-        !A("aiShowCursor").checked||
-        A("aiFastMode").checked
-    )return;
 
-    const pointer=A("aiCursor");
+        overlayRevision!==maskRevision||
 
-    pointer.style.display="block";
+        key!==overlayKey
+    ){
 
-    pointer.style.transform=`translate(${x}px,${y}px)`;
+        calculateEdges();
+    }
 
-    await wait(420);
+    if(!animationHandle){
 
-    checkStop();
-
-    if(click){
-
-        const circle=document.createElement("div");
-
-        circle.className="ai-click";
-
-        circle.style.left=x+"px";
-
-        circle.style.top=y+"px";
-
-        document.body.appendChild(circle);
-
-        setTimeout(()=>circle.remove(),600);
+        animationHandle=requestAnimationFrame(renderAnts);
     }
 }
 
-async function cursorElement(element){
+E("w535Tint").onchange=redrawMagicOverlay;
 
-    if(!element)return;
+E("w535TintColor").oninput=redrawMagicOverlay;
 
-    const rect=element.getBoundingClientRect();
+// ============================================================
+// СИНХРОНИЗАЦИЯ С ОСНОВНЫМ РЕДАКТОРОМ
+// ============================================================
 
-    if(!rect.width||!rect.height)return;
+const originalRender535=render;
 
-    await cursor(
+render=function(){
 
-        rect.left+rect.width/2,
+    originalRender535();
 
-        rect.top+rect.height/2
-    );
-}
+    if(magicMask&&!hasMask()){
 
-async function cursorImage(x,y){
+        clearMagicMask();
 
-    const r=view.getBoundingClientRect();
-
-    await cursor(
-
-        r.left+panX+x*zoom,
-
-        r.top+panY+y*zoom
-    );
-}
-
-// =====================================================
-// ЗАГРУЗКА НЕЙРОСЕТЕЙ
-// =====================================================
-
-async function loadVision(){
-
-    if(visionFiles)return;
-
-    status("Загружаю движок компьютерного зрения…",12);
-
-    if(!visionLibrary){
-
-        visionLibrary=await import(
-            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm"
-        );
+        return;
     }
 
-    visionFiles=await visionLibrary.FilesetResolver.forVisionTasks(
+    redrawMagicOverlay();
+};
 
-        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@"+
-        VERSION+"/wasm"
-    );
-}
+const oldDeselect535=deselect;
 
-async function loadFaceDetector(){
+deselect=function(){
 
-    if(faceDetector)return faceDetector;
+    clearMagicMask();
 
-    await loadVision();
+    oldDeselect535();
+};
 
-    status("Загружаю нейросеть обнаружения лиц…",26);
+const oldRestore535=restore;
 
-    const options={
+restore=function(state){
 
-        baseOptions:{
-            modelAssetPath:FACE_MODEL,
-            delegate:"CPU"
-        },
+    clearMagicMask();
 
-        runningMode:"IMAGE",
+    oldRestore535(state);
+};
 
-        minDetectionConfidence:.45
-    };
+const oldInit535=initDocument;
 
-    faceDetector=await visionLibrary.FaceDetector.createFromOptions(
+initDocument=function(...args){
 
-        visionFiles,options
-    );
+    clearMagicMask();
 
-    A("aiFaceModel").textContent=
-        "● Обнаружение лиц — готово";
+    oldInit535(...args);
+};
 
-    return faceDetector;
-}
+const oldTransform535=transformAll;
 
-async function loadSegmenter(){
+transformAll=function(type){
 
-    if(segmenter)return segmenter;
+    clearMagicMask();
 
-    await loadVision();
+    oldTransform535(type);
+};
 
-    status("Загружаю модель разделения объектов…",30);
+// ============================================================
+// ОБРАБОТКА НАЖАТИЯ НА ЦВЕТ
+// ============================================================
 
-    segmenter=await visionLibrary.ImageSegmenter.createFromOptions(
+async function selectByPoint(x,y,mode){
 
-        visionFiles,
+    if(working)return;
 
-        {
+    if(x<0||y<0||x>=W||y>=H)return;
 
-            baseOptions:{
+    const source=E("w535AllLayers").checked
 
-                modelAssetPath:SEGMENT_MODEL,
+        ?composite()
 
-                delegate:"CPU"
-            },
+        :current().canvas;
 
-            runningMode:"IMAGE",
+    const sourceLayer=current();
 
-            outputCategoryMask:true,
+    const sourceCanvas=current().canvas;
 
-            outputConfidenceMasks:false
-        }
-    );
+    const originalW=W;
 
-    A("aiSegmentModel").textContent=
-        "● Сегментация — готова";
+    const originalH=H;
 
-    return segmenter;
-}
+    const token=++processingToken;
 
-A("aiLoadModels").onclick=async()=>{
+    working=true;
 
-    if(busy)return;
-
-    busy=true;
+    showProcessing("Выделяю похожие цвета…");
 
     try{
 
-        await loadFaceDetector();
+        await new Promise(resolve=>setTimeout(resolve,15));
 
-        await loadSegmenter();
+        if(
 
-        message("Обе нейросетевые модели загружены.","success");
+            token!==processingToken||
 
-        toast("Нейросети готовы");
+            current()!==sourceLayer||
+
+            current().canvas!==sourceCanvas||
+
+            originalW!==W||
+
+            originalH!==H
+
+        )return;
+
+        const image=source.getContext("2d")
+
+            .getImageData(0,0,W,H);
+
+        const offset=(y*W+x)*4;
+
+        const d=image.data;
+
+        const rgb=
+
+            "rgb("+d[offset]+","+
+
+            d[offset+1]+","+
+
+            d[offset+2]+")";
+
+        E("w535PreviewColor").style.background=rgb;
+
+        let next=createColorMask(
+
+            image,
+
+            x,y,
+
+            tolerance(),
+
+            E("w535Contiguous").checked
+        );
+
+        if(E("w535Smooth").checked){
+
+            next=smoothSelection(next);
+        }
+
+        const result=combineMasks(
+
+            hasMask()?magicMask:null,
+
+            next,
+
+            mode
+        );
+
+        setMagicMask(result);
+
+        if(
+
+            magicEraser||
+
+            E("w535Auto").checked
+        ){
+
+            if(hasMask()){
+
+                removeSelected(false);
+            }
+
+        }else if(selectedPixels){
+
+            toast(
+
+                "Выделено "+
+
+                selectedPixels.toLocaleString("ru-RU")+
+
+                " пикселей"
+            );
+        }
 
     }catch(error){
 
         console.error(error);
 
-        message(
-            "Ошибка загрузки моделей. Проверьте интернет и запуск через localhost.",
-            "error"
-        );
-
-        toast("Ошибка загрузки моделей");
+        toast("Ошибка выделения: "+error.message);
 
     }finally{
 
-        busy=false;
+        working=false;
 
-        status("Готов к работе",100);
-    }
-};
-
-// =====================================================
-// ОБНАРУЖЕНИЕ ЛИЦ
-// =====================================================
-
-function analysisCanvas(source,maxSize=1200){
-
-    const scale=Math.min(
-        1,
-        maxSize/Math.max(source.width,source.height)
-    );
-
-    const result=makeCanvas(
-
-        Math.max(1,Math.round(source.width*scale)),
-
-        Math.max(1,Math.round(source.height*scale))
-    );
-
-    result.getContext("2d").drawImage(
-        source,0,0,result.width,result.height
-    );
-
-    return result;
-}
-
-async function detectFaces(){
-
-    const source=current().canvas;
-
-    const detector=await loadFaceDetector();
-
-    checkStop();
-
-    if(current().canvas!==source){
-
-        throw new Error("Активный слой изменился. Повторите анализ.");
-    }
-
-    status("Ищу лица на фотографии…",52);
-
-    await wait(20);
-
-    const small=analysisCanvas(source,1200);
-
-    const result=detector.detect(small);
-
-    const scaleX=W/small.width;
-
-    const scaleY=H/small.height;
-
-    faces=result.detections.map(detection=>{
-
-        const b=detection.boundingBox;
-
-        return{
-
-            x:Math.max(0,b.originX*scaleX),
-
-            y:Math.max(0,b.originY*scaleY),
-
-            w:b.width*scaleX,
-
-            h:b.height*scaleY,
-
-            confidence:Math.round(
-                (detection.categories[0]?.score||0)*100
-            )
-        };
-    });
-
-    faceSource=source;
-
-    selectedFace=-1;
-
-    A("aiShowBoxes").checked=true;
-
-    updateFacesList();
-
-    drawFaces();
-
-    status("Лиц обнаружено: "+faces.length,92);
-
-    return faces;
-}
-
-function selectFace(index){
-
-    selectedFace=selectedFace===index?-1:index;
-
-    drawFaces();
-
-    updateFacesList();
-
-    if(selectedFace>=0){
-
-        toast("Выбрано лицо №"+(selectedFace+1));
-
-    }else{
-
-        toast("Выбраны все лица");
+        hideProcessing();
     }
 }
 
-function drawFaces(){
+view.addEventListener("pointerdown",event=>{
 
-    overlay.replaceChildren();
+    if(!magicActive)return;
 
-    if(
-        !A("aiShowBoxes").checked||
-        !current()||
-        current().canvas!==faceSource
-    )return;
+    if(spaceDown||event.button===1)return;
 
-    faces.forEach((face,index)=>{
+    event.preventDefault();
 
-        const box=document.createElement("div");
+    event.stopImmediatePropagation();
 
-        box.className="ai-face-box"+
-            (selectedFace===index?" selected":"");
+    if(event.button===2){
 
-        box.style.left=(panX+face.x*zoom)+"px";
-
-        box.style.top=(panY+face.y*zoom)+"px";
-
-        box.style.width=face.w*zoom+"px";
-
-        box.style.height=face.h*zoom+"px";
-
-        const label=document.createElement("span");
-
-        label.textContent=
-            "Лицо "+(index+1)+" • "+face.confidence+"%";
-
-        box.appendChild(label);
-
-        box.onclick=e=>{
-
-            e.stopPropagation();
-
-            selectFace(index);
-        };
-
-        overlay.appendChild(box);
-    });
-}
-
-function updateFacesList(){
-
-    const list=A("aiFacesList");
-
-    list.replaceChildren();
-
-    if(!faces.length){
-
-        list.textContent="Лица не обнаружены.";
+        clearMagicMask();
 
         return;
     }
 
-    faces.forEach((face,index)=>{
+    view.focus({preventScroll:true});
 
-        const item=document.createElement("div");
+    const p=point(event);
 
-        item.className="ai-face"+
-            (selectedFace===index?" selected":"");
+    const x=Math.floor(p.x);
 
-        item.textContent=
-            "👤 Лицо №"+(index+1)+
-            " — уверенность "+face.confidence+"%";
+    const y=Math.floor(p.y);
 
-        item.onclick=()=>selectFace(index);
+    let mode=selectionMode;
 
-        list.appendChild(item);
-    });
+    if(event.shiftKey&&event.altKey){
+
+        mode="intersect";
+
+    }else if(event.shiftKey){
+
+        mode="add";
+
+    }else if(event.altKey){
+
+        mode="subtract";
+    }
+
+    selectByPoint(x,y,mode);
+
+},true);
+
+// ============================================================
+// УДАЛЕНИЕ ВЫДЕЛЕННЫХ ПИКСЕЛЕЙ
+// ============================================================
+
+function removeSelected(keepSelection=true){
+
+    if(!checkMask())return;
+
+    if(!writable())return;
+
+    const c=editLayer(
+
+        "Волшебная палочка: удаление цвета"
+    );
+
+    c.save();
+
+    c.globalAlpha=1;
+
+    c.globalCompositeOperation="destination-out";
+
+    c.drawImage(maskCanvas,0,0);
+
+    c.restore();
+
+    if(!keepSelection){
+
+        clearMagicMask();
+    }
+
+    refresh();
+
+    toast("Выделенный цвет удалён");
 }
 
-A("aiHideFaces").onclick=()=>{
+// ============================================================
+// ЗАЛИВКА ВЫДЕЛЕННОЙ ОБЛАСТИ
+// ============================================================
 
-    A("aiShowBoxes").checked=false;
+function fillSelected(){
 
-    drawFaces();
-};
+    if(!checkMask())return;
 
-A("aiShowBoxes").onchange=drawFaces;
+    if(!writable())return;
 
-const originalRender=render;
+    const color=E("w535FillColor").value;
 
-render=function(){
+    const temporary=makeCanvas(W,H);
 
-    originalRender();
+    const t=temporary.getContext("2d");
 
-    drawFaces();
-};
+    t.fillStyle=color;
 
-// =====================================================
-// МЯГКАЯ ПОРТРЕТНАЯ РЕТУШЬ
-// =====================================================
+    t.fillRect(0,0,W,H);
 
-async function smoothFaces(){
+    t.globalCompositeOperation="destination-in";
 
-    if(!writable()){
+    t.drawImage(maskCanvas,0,0);
 
-        throw new Error("Выберите доступный для изменения слой.");
+    const c=editLayer(
+
+        "Волшебная палочка: заливка"
+    );
+
+    c.save();
+
+    c.globalAlpha=Number(E("opacity").value)/100;
+
+    c.drawImage(temporary,0,0);
+
+    c.restore();
+
+    refresh();
+
+    toast("Цвет выделенной области изменён");
+}
+
+// ============================================================
+// ИНВЕРСИЯ ВЫДЕЛЕНИЯ
+// ============================================================
+
+function invertMagic(){
+
+    if(!checkMask())return;
+
+    const result=new Uint8ClampedArray(
+
+        magicMask.length
+    );
+
+    for(let i=0;i<result.length;i++){
+
+        result[i]=255-magicMask[i];
     }
 
-    if(faceSource!==current().canvas||!faces.length){
+    setMagicMask(result);
 
-        await detectFaces();
+    toast("Выделение инвертировано");
+}
+
+function selectAllMagic(){
+
+    if(!magicActive){
+
+        activateMagic(false);
     }
 
-    if(!faces.length){
+    const result=new Uint8ClampedArray(W*H);
 
-        throw new Error("Не удалось обнаружить лицо.");
+    result.fill(255);
+
+    setMagicMask(result);
+}
+
+// ============================================================
+// РАСШИРЕНИЕ И СЖАТИЕ
+// ============================================================
+
+function modifySelection(expand){
+
+    if(!checkMask())return;
+
+    const answer=prompt(
+
+        expand
+
+            ?"Расширить выделение на сколько пикселей?"
+
+            :"Сжать выделение на сколько пикселей?",
+
+        "1"
+    );
+
+    if(answer===null)return;
+
+    const radius=Math.max(
+
+        1,
+
+        Math.min(
+
+            10,
+
+            Math.round(Number(answer)||1)
+        )
+    );
+
+    let source=magicMask;
+
+    for(let pass=0;pass<radius;pass++){
+
+        const result=new Uint8ClampedArray(W*H);
+
+        for(let y=0;y<H;y++){
+
+            for(let x=0;x<W;x++){
+
+                const i=y*W+x;
+
+                let value=source[i];
+
+                for(let dy=-1;dy<=1;dy++){
+
+                    const py=y+dy;
+
+                    if(py<0||py>=H)continue;
+
+                    for(let dx=-1;dx<=1;dx++){
+
+                        const px=x+dx;
+
+                        if(px<0||px>=W)continue;
+
+                        const next=source[py*W+px];
+
+                        value=expand
+
+                            ?Math.max(value,next)
+
+                            :Math.min(value,next);
+                    }
+                }
+
+                result[i]=value;
+            }
+        }
+
+        source=result;
     }
 
-    const targets=selectedFace>=0
-        ?[faces[selectedFace]]
-        :faces;
+    setMagicMask(source);
 
-    const source=current().canvas;
+    toast(
 
-    const result=cloneCanvas(source);
+        expand
+
+            ?"Выделение расширено"
+
+            :"Выделение сжато"
+    );
+}
+
+// ============================================================
+// РАСТУШЁВКА
+// ============================================================
+
+function featherMagic(){
+
+    if(!checkMask())return;
+
+    const answer=prompt(
+
+        "Радиус растушёвки от 1 до 100 px:",
+
+        "4"
+    );
+
+    if(answer===null)return;
+
+    const radius=Math.min(
+
+        100,
+
+        Math.max(1,Number(answer)||4)
+    );
+
+    const result=makeCanvas(W,H);
 
     const c=result.getContext("2d");
 
     if(!("filter" in c)){
 
-        throw new Error("Браузер не поддерживает фильтры Canvas.");
+        toast("Браузер не поддерживает растушёвку Canvas");
+
+        return;
     }
 
-    const strength=Number(A("aiBeauty").value)/100;
+    c.filter="blur("+radius+"px)";
 
-    for(let i=0;i<targets.length;i++){
+    c.drawImage(maskCanvas,0,0);
 
-        checkStop();
+    const pixels=c.getImageData(0,0,W,H).data;
 
-        const face=targets[i];
+    const newMask=new Uint8ClampedArray(W*H);
 
-        status(
-            "Смягчаю область лица "+(i+1)+" из "+targets.length,
-            45+Math.round(40*(i+1)/targets.length)
-        );
+    for(let i=0;i<newMask.length;i++){
 
-        await cursorImage(
-            face.x+face.w/2,
-            face.y+face.h/2
-        );
-
-        const x=Math.max(
-            0,Math.floor(face.x-face.w*.1)
-        );
-
-        const y=Math.max(
-            0,Math.floor(face.y-face.h*.15)
-        );
-
-        const w=Math.min(
-            W-x,Math.ceil(face.w*1.2)
-        );
-
-        const h=Math.min(
-            H-y,Math.ceil(face.h*1.3)
-        );
-
-        if(w<2||h<2)continue;
-
-        const temp=makeCanvas(w,h);
-
-        const t=temp.getContext("2d");
-
-        const radius=Math.max(
-            1.2,Math.min(10,face.w*.016)
-        );
-
-        t.filter=`blur(${radius}px)`;
-
-        t.drawImage(source,x,y,w,h,0,0,w,h);
-
-        t.filter="none";
-
-        const original=c.getImageData(x,y,w,h);
-
-        const blurred=t.getImageData(0,0,w,h);
-
-        const a=original.data;
-
-        const b=blurred.data;
-
-        for(let py=0;py<h;py++){
-
-            for(let px=0;px<w;px++){
-
-                const index=(py*w+px)*4;
-
-                const nx=(px+x-face.x)/face.w;
-
-                const ny=(py+y-face.y)/face.h;
-
-                const dx=(nx-.5)/.48;
-
-                const dy=(ny-.5)/.58;
-
-                const distance=dx*dx+dy*dy;
-
-                if(distance>1)continue;
-
-                // Сохраняем примерные области глаз и губ.
-
-                const eyeArea=
-                    ny>.28&&ny<.47&&
-                    (nx<.43||nx>.57);
-
-                const lipArea=
-                    ny>.68&&ny<.84&&
-                    nx>.28&&nx<.72;
-
-                if(eyeArea||lipArea)continue;
-
-                const feather=Math.min(
-                    1,Math.max(0,(1-distance)*4)
-                );
-
-                const difference=(
-                    Math.abs(a[index]-b[index])+
-                    Math.abs(a[index+1]-b[index+1])+
-                    Math.abs(a[index+2]-b[index+2])
-                )/3;
-
-                const edgeProtection=1/(1+difference/22);
-
-                const amount=strength*feather*edgeProtection;
-
-                for(let channel=0;channel<3;channel++){
-
-                    a[index+channel]=
-
-                        a[index+channel]*(1-amount)+
-
-                        b[index+channel]*amount;
-                }
-            }
-        }
-
-        c.putImageData(original,x,y);
-
-        await wait(10);
+        newMask[i]=pixels[i*4+3];
     }
 
-    checkStop();
+    setMagicMask(newMask);
 
-    if(current().canvas!==source){
-
-        throw new Error("Активный слой изменился.");
-    }
-
-    remember("535 AI: мягкая ретушь");
-
-    current().canvas=result;
-
-    faceSource=result;
-
-    refresh();
-
-    return "Смягчена кожа. Обработано лиц: "+targets.length+".";
+    toast("Растушёвка применена");
 }
 
-// =====================================================
-// НЕЙРОСЕТЕВАЯ СЕГМЕНТАЦИЯ
-// =====================================================
+// ============================================================
+// НОВЫЙ СЛОЙ ИЗ ВЫДЕЛЕНИЯ
+// ============================================================
 
-const objectNames={
+function selectionToLayer(cut=false){
 
-    0:"Задний фон",
+    if(!checkMask())return;
 
-    1:"Самолёт",
+    if(!canAddLayer())return;
 
-    2:"Велосипед",
+    if(cut&&!writable())return;
 
-    3:"Птица",
+    const source=current();
 
-    4:"Лодка",
-
-    5:"Бутылка",
-
-    6:"Автобус",
-
-    7:"Автомобиль",
-
-    8:"Кошка",
-
-    9:"Стул",
-
-    10:"Корова",
-
-    11:"Стол",
-
-    12:"Собака",
-
-    13:"Лошадь",
-
-    14:"Мотоцикл",
-
-    15:"Человек",
-
-    16:"Растение",
-
-    17:"Овца",
-
-    18:"Диван",
-
-    19:"Поезд",
-
-    20:"Телевизор"
-};
-
-const objectPatterns=[
-
-    [/человек|люд|женщин|мужчин|девуш|парн|ребен|мальчик|девоч/,15],
-
-    [/собак|пес|пса|щен/,12],
-
-    [/кошк|кот|котен/,8],
-
-    [/автомоб|машин/,7],
-
-    [/велосипед/,2],
-
-    [/самолет/,1],
-
-    [/птиц/,3],
-
-    [/лодк/,4],
-
-    [/бутыл/,5],
-
-    [/автобус/,6],
-
-    [/стул/,9],
-
-    [/коров/,10],
-
-    [/стол/,11],
-
-    [/лошад/,13],
-
-    [/мотоцикл/,14],
-
-    [/растени|цветок/,16],
-
-    [/овц/,17],
-
-    [/диван/,18],
-
-    [/поезд/,19],
-
-    [/телевизор/,20],
-
-    [/фон/,0]
-];
-
-function objectId(text){
-
-    const match=objectPatterns.find(
-        item=>item[0].test(text)
-    );
-
-    return match?match[1]:null;
-}
-
-async function segmentation(){
-
-    const source=current().canvas;
-
-    if(
-        lastSegmentation&&
-        lastSegmentSource===source
-    ){
-
-        return lastSegmentation;
-    }
-
-    const model=await loadSegmenter();
-
-    checkStop();
-
-    if(source!==current().canvas){
-
-        throw new Error("Слой изменился во время анализа.");
-    }
-
-    status("Анализирую объекты фотографии…",48);
-
-    await wait(30);
-
-    const small=analysisCanvas(source,1200);
-
-    const result=model.segment(small);
-
-    const mask=result.categoryMask;
-
-    if(!mask){
-
-        result.close();
-
-        throw new Error("Не удалось получить маску объектов.");
-    }
-
-    const raw=new Uint8Array(mask.getAsUint8Array());
-
-    const mw=mask.width;
-
-    const mh=mask.height;
-
-    result.close();
-
-    const pixels=new Uint8Array(W*H);
-
-    const counts={};
-
-    for(let y=0;y<H;y++){
-
-        const my=Math.min(mh-1,Math.floor(y*mh/H));
-
-        for(let x=0;x<W;x++){
-
-            const mx=Math.min(mw-1,Math.floor(x*mw/W));
-
-            const label=raw[my*mw+mx];
-
-            pixels[y*W+x]=label;
-
-            counts[label]=(counts[label]||0)+1;
-        }
-
-        if(y%400===0){
-
-            checkStop();
-
-            await wait(0);
-        }
-    }
-
-    if(source!==current().canvas){
-
-        throw new Error("Слой изменился во время анализа.");
-    }
-
-    lastSegmentation={pixels,counts};
-
-    lastSegmentSource=source;
-
-    return lastSegmentation;
-}
-
-function extractObject(source,mask,id){
-
-    const canvas=makeCanvas();
-
-    const c=canvas.getContext("2d");
-
-    c.drawImage(source,0,0);
-
-    const image=c.getImageData(0,0,W,H);
-
-    const d=image.data;
-
-    for(let i=0;i<mask.length;i++){
-
-        if(mask[i]!==id){
-
-            d[i*4+3]=0;
-        }
-    }
-
-    c.putImageData(image,0,0);
-
-    return canvas;
-}
-
-async function separateObjects(){
-
-    if(!writable()){
-
-        throw new Error("Слой заблокирован или скрыт.");
-    }
-
-    const source=current().canvas;
-
-    const data=await segmentation();
-
-    const ids=Object.keys(data.counts)
-
-        .map(Number)
-
-        .filter(id=>
-            id!==0&&
-            data.counts[id]>W*H*.002
-        );
-
-    if(!ids.length){
-
-        throw new Error(
-            "Нейросеть не нашла поддерживаемые объекты."
-        );
-    }
-
-    const maximum=Math.min(
-
-        MAX_LAYERS-layers.length,
-
-        Math.floor(MAX_TOTAL_PIXELS/(W*H))-layers.length
-    );
-
-    if(maximum<ids.length+1){
-
-        throw new Error(
-            "Недостаточно памяти для всех слоёв. Уменьшите размер изображения."
-        );
-    }
-
-    const generated=[];
-
-    const included=new Set(ids);
-
-    const finalMask=data.pixels.slice();
-
-    for(let i=0;i<finalMask.length;i++){
-
-        if(!included.has(finalMask[i])){
-
-            finalMask[i]=0;
-        }
-    }
-
-    const all=[0,...ids];
-
-    for(let index=0;index<all.length;index++){
-
-        checkStop();
-
-        const id=all[index];
-
-        const name=objectNames[id]||"Объект "+id;
-
-        status(
-
-            "Создаю слой: "+name,
-
-            55+Math.round(40*(index+1)/all.length)
-        );
-
-        await cursorElement(A("layers"));
-
-        const result=extractObject(source,finalMask,id);
-
-        const layer=makeLayer(name,result);
-
-        layer.aiClass=id;
-
-        generated.push(layer);
-
-        await wait(10);
-    }
-
-    if(current().canvas!==source){
-
-        throw new Error("Активный слой изменился.");
-    }
-
-    remember("535 AI: разделение фотографии");
-
-    current().visible=false;
-
-    current().name="Оригинал • "+current().name;
-
-    layers.splice(active+1,0,...generated);
-
-    active+=generated.length;
-
-    selection=null;
-
-    refresh();
-
-    return "Созданы слои:\n"+
-        generated.map(layer=>"✓ "+layer.name).join("\n")+
-        "\n\nОригинал сохранён скрытым слоем.";
-}
-
-async function isolateObject(id){
-
-    const existing=layers.findIndex(layer=>
-
-        layer.aiClass===id||
-
-        layer.name===objectNames[id]
-    );
-
-    if(existing>=0){
-
-        active=existing;
-
-        refresh();
-
-        await cursorElement(A("layers"));
-
-        return "Выбран слой: "+current().name;
-    }
-
-    if(!canAddLayer()){
-
-        throw new Error("Нельзя создать ещё один слой.");
-    }
-
-    const source=current().canvas;
-
-    const data=await segmentation();
-
-    if(!data.counts[id]){
-
-        throw new Error(
-            "Объект «"+objectNames[id]+"» не найден."
-        );
-    }
-
-    const result=extractObject(
-        source,data.pixels,id
-    );
-
-    remember("535 AI: выделение объекта");
-
-    const layer=makeLayer(objectNames[id],result);
-
-    layer.aiClass=id;
-
-    layers.splice(active+1,0,layer);
-
-    active++;
-
-    refresh();
-
-    await cursorElement(A("layers"));
-
-    return "Объект вынесен на отдельный слой: "+
-        objectNames[id]+".";
-}
-
-// =====================================================
-// ЗАМЕНА ФОНА
-// =====================================================
-
-async function changeBackground(mode,color="#1686ff"){
-
-    const existing=layers.findIndex(layer=>
-
-        layer.aiClass===0||
-
-        layer.name==="Задний фон"
-    );
-
-    if(existing>=0){
-
-        active=existing;
-
-        refresh();
-
-        if(current().locked){
-
-            throw new Error("Фоновый слой заблокирован.");
-        }
-
-        remember("535 AI: изменение фона");
-
-        if(mode==="remove"){
-
-            current().visible=false;
-
-        }else{
-
-            current().visible=true;
-
-            const result=makeCanvas();
-
-            const c=result.getContext("2d");
-
-            if(mode==="color"){
-
-                c.fillStyle=color;
-
-                c.fillRect(0,0,W,H);
-
-            }else{
-
-                c.filter="blur(14px)";
-
-                c.drawImage(current().canvas,0,0);
-            }
-
-            current().canvas=result;
-        }
-
-        refresh();
-
-        return "Фоновый слой изменён.";
-    }
-
-    if(!writable()){
-
-        throw new Error("Слой недоступен для обработки.");
-    }
-
-    const source=current().canvas;
-
-    const data=await segmentation();
-
-    const mask=data.pixels;
-
-    const foreground=mask.length-(data.counts[0]||0);
-
-    if(foreground<mask.length*.001){
-
-        throw new Error(
-            "Не найден основной объект. Попробуйте другую фотографию."
-        );
-    }
-
-    status("Обрабатываю задний фон…",75);
-
-    await cursorImage(W*.15,H*.2);
-
-    checkStop();
-
-    if(current().canvas!==source){
-
-        throw new Error("Активный слой изменился.");
-    }
-
-    const result=cloneCanvas(source);
+    const result=cloneCanvas(source.canvas);
 
     const c=result.getContext("2d");
-
-    const image=c.getImageData(0,0,W,H);
-
-    const d=image.data;
-
-    let blurred=null;
-
-    if(mode==="blur"){
-
-        const temp=makeCanvas();
-
-        const t=temp.getContext("2d");
-
-        if(!("filter" in t)){
-
-            throw new Error("Размытие не поддерживается браузером.");
-        }
-
-        t.filter="blur(16px)";
-
-        t.drawImage(source,0,0);
-
-        blurred=t.getImageData(0,0,W,H).data;
-    }
-
-    const rgb=parseInt(color.slice(1),16);
-
-    for(let i=0;i<mask.length;i++){
-
-        if(mask[i]!==0)continue;
-
-        const index=i*4;
-
-        if(mode==="remove"){
-
-            d[index+3]=0;
-
-        }else if(mode==="color"){
-
-            d[index]=(rgb>>16)&255;
-
-            d[index+1]=(rgb>>8)&255;
-
-            d[index+2]=rgb&255;
-
-            d[index+3]=255;
-
-        }else{
-
-            d[index]=blurred[index];
-
-            d[index+1]=blurred[index+1];
-
-            d[index+2]=blurred[index+2];
-        }
-    }
-
-    c.putImageData(image,0,0);
-
-    remember("535 AI: обработка фона");
-
-    current().canvas=result;
-
-    refresh();
-
-    return mode==="remove"
-
-        ?"Задний фон удалён."
-
-        :mode==="blur"
-
-        ?"Задний фон размыт."
-
-        :"Цвет фона заменён на "+color+".";
-}
-
-// =====================================================
-// АВТОМАТИЧЕСКАЯ КОРРЕКЦИЯ
-// =====================================================
-
-function autoEnhance(){
-
-    if(!writable()){
-
-        throw new Error("Слой недоступен.");
-    }
-
-    const source=current().canvas;
-
-    const sample=analysisCanvas(source,250);
-
-    const pixels=sample.getContext("2d").getImageData(
-
-        0,0,sample.width,sample.height
-    ).data;
-
-    let sum=0;
-
-    let count=0;
-
-    for(let i=0;i<pixels.length;i+=4){
-
-        if(pixels[i+3]<30)continue;
-
-        sum+=
-
-            pixels[i]*.2126+
-
-            pixels[i+1]*.7152+
-
-            pixels[i+2]*.0722;
-
-        count++;
-    }
-
-    if(!count){
-
-        throw new Error("Слой пустой.");
-    }
-
-    const mean=sum/count;
-
-    const brightness=Math.round(
-
-        clamp(100+(132-mean)*.28,85,130)
-    );
-
-    applyFilterString(
-
-        `brightness(${brightness}%) contrast(108%) saturate(112%)`,
-
-        "535 AI: автоматическое улучшение"
-    );
-
-    return "Выполнена автоматическая коррекция яркости, контраста и насыщенности.";
-}
-
-// =====================================================
-// ПРИБЛИЗИТЕЛЬНОЕ УДАЛЕНИЕ МЕЛКИХ ДЕФЕКТОВ
-// =====================================================
-
-function repairSelection(){
-
-    if(!selection){
-
-        throw new Error(
-            "Сначала выделите небольшой дефект прямоугольным выделением."
-        );
-    }
-
-    if(!writable()){
-
-        throw new Error("Слой недоступен.");
-    }
-
-    const s=selection;
-
-    if(s.w*s.h>W*H*.15){
-
-        throw new Error(
-            "Для восстановления выберите область поменьше."
-        );
-    }
-
-    const source=current().canvas;
-
-    const result=cloneCanvas(source);
-
-    const c=result.getContext("2d");
-
-    const image=c.getImageData(0,0,W,H);
-
-    const d=image.data;
-
-    const old=new Uint8ClampedArray(d);
-
-    for(let y=s.y;y<s.y+s.h;y++){
-
-        for(let x=s.x;x<s.x+s.w;x++){
-
-            const left=Math.max(0,s.x-1);
-
-            const right=Math.min(W-1,s.x+s.w);
-
-            const top=Math.max(0,s.y-1);
-
-            const bottom=Math.min(H-1,s.y+s.h);
-
-            const l=(y*W+left)*4;
-
-            const r=(y*W+right)*4;
-
-            const t=(top*W+x)*4;
-
-            const b=(bottom*W+x)*4;
-
-            const index=(y*W+x)*4;
-
-            const fx=(x-s.x+1)/(s.w+1);
-
-            const fy=(y-s.y+1)/(s.h+1);
-
-            for(let k=0;k<4;k++){
-
-                const horizontal=
-
-                    old[l+k]*(1-fx)+old[r+k]*fx;
-
-                const vertical=
-
-                    old[t+k]*(1-fy)+old[b+k]*fy;
-
-                d[index+k]=(horizontal+vertical)/2;
-            }
-        }
-    }
-
-    c.putImageData(image,0,0);
-
-    remember("535 AI: восстановление участка");
-
-    current().canvas=result;
-
-    selection=null;
-
-    refresh();
-
-    return "Выполнено приближённое заполнение выделенного участка по соседним пикселям.";
-}
-
-// =====================================================
-// РАСПОЗНАВАНИЕ ЦВЕТОВ
-// =====================================================
-
-const colorRules=[
-
-    [/темно.?син/,"#102451"],
-
-    [/светло.?син/,"#8acbff"],
-
-    [/темно.?зелен/,"#12452e"],
-
-    [/светло.?зелен/,"#8bf2ae"],
-
-    [/голуб/,"#56c4ff"],
-
-    [/син/,"#1768ed"],
-
-    [/красн/,"#ed263b"],
-
-    [/черн/,"#000000"],
-
-    [/бел/,"#ffffff"],
-
-    [/зелен/,"#19b868"],
-
-    [/желт/,"#ffdc25"],
-
-    [/оранж/,"#ff8a24"],
-
-    [/розов/,"#ff80ba"],
-
-    [/фиолет/,"#8e52ec"],
-
-    [/сирен/,"#c3a1f5"],
-
-    [/сер/,"#91959e"],
-
-    [/бирюз/,"#22dfcf"],
-
-    [/золот/,"#e9bc58"],
-
-    [/коричнев/,"#80502d"],
-
-    [/бежев/,"#eacfb2"],
-
-    [/бордов/,"#79213a"],
-
-    [/лаванд/,"#bba6f5"]
-];
-
-function readColor(text){
-
-    const hex=text.match(/#[0-9a-f]{6}\b/i);
-
-    if(hex)return hex[0];
-
-    const rgb=text.match(
-
-        /rgb\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/
-    );
-
-    if(rgb){
-
-        return "#"+rgb.slice(1).map(value=>
-
-            clamp(Number(value),0,255)
-                .toString(16)
-                .padStart(2,"0")
-
-        ).join("");
-    }
-
-    return colorRules.find(rule=>rule[0].test(text))?.[1]||null;
-}
-
-function amount(text,fallback=15){
-
-    const match=text.match(/-?\d+(?:\.\d+)?/);
-
-    return match?Number(match[0]):fallback;
-}
-
-function filterAmount(text,base=100){
-
-    const value=amount(text,15);
-
-    if(/уменьш|сниз|убав|темнее|пониз/.test(text)){
-
-        return clamp(base-Math.abs(value),0,300);
-    }
-
-    if(/установ|равн|до\s*\d/.test(text)){
-
-        return clamp(value,0,300);
-    }
-
-    return clamp(base+value,0,300);
-}
-
-// =====================================================
-// ЛОКАЛЬНЫЙ ДВИЖОК КОМАНД
-// =====================================================
-
-async function action(raw){
-
-    const text=normalize(raw);
-
-    checkStop();
-
-    const color=readColor(text);
-
-    const id=objectId(text);
-
-    if(/^(помощь|что умеешь|команды|инструкция)/.test(text)){
-
-        return [
-
-            "Я поддерживаю:",
-
-            "• Поиск и выбор лиц.",
-
-            "• Смягчение кожи.",
-
-            "• Разделение фотографии на категории.",
-
-            "• Замену и удаление фона.",
-
-            "• Фильтры и цветокоррекцию.",
-
-            "• Управление слоями.",
-
-            "• Масштабирование и кадрирование.",
-
-            "• Экспорт изображений.",
-
-            "• Пользовательские сценарии."
-
-        ].join("\n");
-    }
-
-    if(/найди лиц|найти лиц|распознай лиц|покажи лиц|обнаруж.*лиц|анализ лиц/.test(text)){
-
-        const result=await detectFaces();
-
-        if(result.length){
-
-            await cursorImage(
-
-                result[0].x+result[0].w/2,
-
-                result[0].y+result[0].h/2
-            );
-        }
-
-        return result.length
-
-            ?"Найдено лиц: "+result.length+
-             ". Нажмите зелёную рамку, чтобы выбрать лицо."
-
-            :"Лица не обнаружены.";
-    }
-
-    if(/выбери лицо|выдели лицо/.test(text)){
-
-        if(!faces.length||faceSource!==current().canvas){
-
-            await detectFaces();
-        }
-
-        const n=Math.trunc(amount(text,1))-1;
-
-        if(!faces[n]){
-
-            throw new Error("Нет лица с таким номером.");
-        }
-
-        selectedFace=n;
-
-        drawFaces();
-
-        updateFacesList();
-
-        return "Выбрано лицо №"+(n+1)+".";
-    }
-
-    if(/скрой лиц|убери рамк|скрой рамк/.test(text)){
-
-        A("aiShowBoxes").checked=false;
-
-        drawFaces();
-
-        return "Рамки скрыты.";
-    }
-
-    if(/морщ|ретуш|сглад.*кож|смягч.*кож|очист.*кож/.test(text)){
-
-        return await smoothFaces();
-    }
-
-    if(/раздел.*сло|разбей.*сло|разлож.*сло|создай слои/.test(text)){
-
-        return await separateObjects();
-    }
-
-    if(/удал.*фон|убер.*фон|выреж.*фон|прозрачн.*фон|фон.*прозрачн/.test(text)){
-
-        return await changeBackground("remove");
-    }
-
-    if(/разм.*фон|фон.*разм|боке/.test(text)){
-
-        return await changeBackground("blur");
-    }
-
-    if(/фон/.test(text)&&color){
-
-        return await changeBackground("color",color);
-    }
-
-    if(/выдел|найди|изолир|отдел|выреж|выбери/.test(text)&&id!==null){
-
-        return await isolateObject(id);
-    }
-
-    if(/сделай красиво|сделай лучше|улучш.*фото|автоулучш|автокоррек|улучш.*качеств/.test(text)){
-
-        await cursorImage(W/2,H/2);
-
-        return autoEnhance();
-    }
-
-    if(/мусор|убери дефект|удали объект|убери объект|удали пятн|восстанови участок/.test(text)){
-
-        return repairSelection();
-    }
-
-    if(/какие слои|список слоев|покажи слои|анализ слоев/.test(text)){
-
-        await cursorElement(A("layers"));
-
-        return layers.map((layer,index)=>
-
-            (index+1)+". "+layer.name+
-
-            (index===active?" ← выбран":"")+
-
-            (!layer.visible?" • скрыт":"")
-
-        ).join("\n");
-    }
-
-    if(/выбери слой|перейди на слой|активируй слой/.test(text)){
-
-        const number=text.match(/\d+/);
-
-        let target=-1;
-
-        if(number){
-
-            target=Number(number[0])-1;
-
-        }else{
-
-            target=layers.findIndex(layer=>
-
-                text.includes(normalize(layer.name))
-            );
-        }
-
-        if(!layers[target]){
-
-            throw new Error("Указанный слой не найден.");
-        }
-
-        active=target;
-
-        refresh();
-
-        await cursorElement(A("layers"));
-
-        return "Выбран слой "+current().name+".";
-    }
-
-    if(/новый слой|создай слой|добавь слой|создать слой/.test(text)){
-
-        if(!canAddLayer()){
-
-            throw new Error("Нельзя добавить слой.");
-        }
-
-        await cursorElement(A("layers"));
-
-        addLayer();
-
-        const named=raw.match(
-
-            /(?:назови(?: его)?|именем|названием)\s+(.+)/i
-        );
-
-        if(named){
-
-            current().name=named[1].slice(0,100);
-
-            refresh();
-        }
-
-        return "Создан слой: "+current().name+".";
-    }
-
-    if(/переименуй слой|назови слой/.test(text)){
-
-        const name=raw.replace(
-            /^(переименуй слой|назови слой)\s*(в\s*)?/i,
-            ""
-        );
-
-        if(!name.trim()){
-
-            throw new Error("Укажите название слоя.");
-        }
-
-        remember("535 AI: имя слоя");
-
-        current().name=name.slice(0,100);
-
-        refresh();
-
-        return "Слой переименован.";
-    }
-
-    if(/дублир.*сло|копи.*сло|сделай копию/.test(text)){
-
-        if(!canAddLayer()){
-
-            throw new Error("Лимит слоёв.");
-        }
-
-        duplicateLayer();
-
-        return "Слой продублирован.";
-    }
-
-    if(/скрой слой|выключи слой/.test(text)){
-
-        remember("535 AI: скрытие слоя");
-
-        current().visible=false;
-
-        refresh();
-
-        return "Слой скрыт.";
-    }
-
-    if(/покажи слой|включи слой/.test(text)){
-
-        remember("535 AI: видимость слоя");
-
-        current().visible=true;
-
-        refresh();
-
-        return "Слой показан.";
-    }
-
-    if(/прозрачност.*сло|непрозрачност/.test(text)){
-
-        const value=clamp(amount(text,100),0,100);
-
-        remember("535 AI: прозрачность");
-
-        current().opacity=value/100;
-
-        refresh();
-
-        return "Непрозрачность слоя: "+value+"%.";
-    }
-
-    if(/выше.*слой|слой выше|подними слой/.test(text)){
-
-        if(active===layers.length-1){
-
-            throw new Error("Слой уже находится сверху.");
-        }
-
-        moveLayer(1);
-
-        return "Слой перемещён выше.";
-    }
-
-    if(/ниже.*слой|слой ниже|опусти слой/.test(text)){
-
-        if(active===0){
-
-            throw new Error("Слой уже находится снизу.");
-        }
-
-        moveLayer(-1);
-
-        return "Слой перемещён ниже.";
-    }
-
-    if(/объедини все|объедини слои/.test(text)){
-
-        if(layers.some(layer=>layer.locked)){
-
-            throw new Error("Некоторые слои заблокированы.");
-        }
-
-        flatten();
-
-        return "Видимые слои объединены.";
-    }
-
-    if(/удали слой/.test(text)){
-
-        if(layers.length===1||current().locked){
-
-            throw new Error("Этот слой удалить нельзя.");
-        }
-
-        if(!confirm("Удалить активный слой?")){
-
-            throw new Error("Удаление отменено.");
-        }
-
-        deleteLayer();
-
-        return "Слой удалён.";
-    }
-
-    const dimensions=text.match(
-
-        /(\d{2,4})\s*(?:на|x|х|×)\s*(\d{2,4})/
-    );
-
-    if(dimensions){
-
-        const w=Number(dimensions[1]);
-
-        const h=Number(dimensions[2]);
-
-        if(!validSize(w,h,layers.length)){
-
-            throw new Error("Размер превышает допустимые ограничения.");
-        }
-
-        A("resizeW").value=w;
-
-        A("resizeH").value=h;
-
-        resizeDocument();
-
-        return "Размер изменён на "+w+" × "+h+" px.";
-    }
-
-    if(/обреж|кадрир/.test(text)){
-
-        if(/квадрат/.test(text)){
-
-            const side=Math.min(W,H);
-
-            selection={
-
-                x:Math.floor((W-side)/2),
-
-                y:Math.floor((H-side)/2),
-
-                w:side,
-
-                h:side
-            };
-        }
-
-        if(!selection){
-
-            throw new Error(
-                "Сначала выделите область или напишите «Обрежь в квадрат»."
-            );
-        }
-
-        crop();
-
-        return "Изображение обрезано.";
-    }
-
-    if(/повер.*лев/.test(text)){
-
-        transformAll("left");
-
-        return "Изображение повёрнуто влево.";
-    }
-
-    if(/повер/.test(text)){
-
-        transformAll("right");
-
-        return "Изображение повёрнуто вправо.";
-    }
-
-    if(/отраз.*вертикал/.test(text)){
-
-        transformAll("flipY");
-
-        return "Изображение отражено вертикально.";
-    }
-
-    if(/отраз|зеркал/.test(text)){
-
-        transformAll("flipX");
-
-        return "Изображение отражено горизонтально.";
-    }
-
-    if(/выдели все|выделить все/.test(text)){
-
-        selectAll();
-
-        return "Выделено всё изображение.";
-    }
-
-    if(/сними выдел|убери выдел/.test(text)){
-
-        deselect();
-
-        return "Выделение снято.";
-    }
-
-    if(/масштаб|приблиз|отдал/.test(text)){
-
-        const n=amount(text,0);
-
-        if(n>0){
-
-            zoomTo(n/100);
-
-        }else if(/отдал/.test(text)){
-
-            zoomTo(zoom/1.5);
-
-        }else{
-
-            zoomTo(zoom*1.5);
-        }
-
-        return "Масштаб: "+Math.round(zoom*100)+"%.";
-    }
-
-    if(/по размеру окна|вмести изображение/.test(text)){
-
-        fit();
-
-        return "Изображение подогнано под окно.";
-    }
-
-    if(/отмен|верни назад/.test(text)){
-
-        if(!past.length){
-
-            throw new Error("История отмены пуста.");
-        }
-
-        undo();
-
-        return "Последнее действие отменено.";
-    }
-
-    if(/повтори действие|верни действие/.test(text)){
-
-        if(!future.length){
-
-            throw new Error("Нет действий для повтора.");
-        }
-
-        redo();
-
-        return "Действие повторено.";
-    }
-
-    if(/сохрани проект/.test(text)){
-
-        saveProject();
-
-        return "Запущено сохранение проекта .535.";
-    }
-
-    if(/сохран|скача|экспорт/.test(text)){
-
-        const format=/webp/.test(text)
-
-            ?"webp"
-
-            :/jpg|jpeg|джипег/.test(text)
-
-            ?"jpeg":"png";
-
-        exportImage(format);
-
-        return "Запущен экспорт "+format.toUpperCase()+".";
-    }
-
-    if(/печать|распечат/.test(text)){
-
-        printImage();
-
-        return "Открыто окно печати, если браузер его разрешил.";
-    }
-
-    if(/цвет кист|основной цвет|выбери цвет/.test(text)&&color){
-
-        setColor(color);
-
-        return "Основной цвет: "+color+".";
-    }
-
-    if(/размер кист|толщин.*кист/.test(text)){
-
-        A("size").value=clamp(amount(text,20),1,250);
-
-        A("size").oninput();
-
-        return "Размер кисти: "+A("size").value+" px.";
-    }
-
-    if(/выбери кист|включи кист/.test(text)){
-
-        setTool("brush");
-
-        return "Выбрана кисть.";
-    }
-
-    if(/выбери ластик|включи ластик/.test(text)){
-
-        setTool("eraser");
-
-        return "Выбран ластик.";
-    }
-
-    if(/нарисуй|напиши текст|добавь текст/.test(text)&&
-        /текст|надпись/.test(text)){
-
-        const value=raw.replace(
-
-            /^.*?(?:текст|надпись)\s*[:\-]?\s*/i,""
-        ).trim();
-
-        if(!value){
-
-            throw new Error("Укажите текст надписи.");
-        }
-
-        if(!canAddLayer()){
-
-            throw new Error("Нельзя создать текстовый слой.");
-        }
-
-        A("textValue").value=value;
-
-        await cursorImage(W*.12,H*.18);
-
-        insertText({
-
-            x:W*.12,
-
-            y:H*.18
-        });
-
-        return "Текст добавлен на отдельный слой.";
-    }
-
-    if(!writable()){
-
-        throw new Error("Выберите видимый незаблокированный слой.");
-    }
-
-    if(/ярк|светле|осветл|темнее|затемн/.test(text)){
-
-        const dark=/темнее|затемн/.test(text);
-
-        const level=dark
-
-            ?clamp(100-Math.abs(amount(text,15)),0,200)
-
-            :filterAmount(text);
-
-        applyFilterString(
-
-            "brightness("+level+"%)",
-
-            "535 AI: яркость"
-        );
-
-        return "Яркость обработана: "+level+"%.";
-    }
-
-    if(/контраст/.test(text)){
-
-        const level=filterAmount(text);
-
-        applyFilterString(
-
-            "contrast("+level+"%)",
-
-            "535 AI: контраст"
-        );
-
-        return "Контрастность: "+level+"%.";
-    }
-
-    if(/насыщ|сочнее|сочност/.test(text)){
-
-        const level=filterAmount(text);
-
-        applyFilterString(
-
-            "saturate("+level+"%)",
-
-            "535 AI: насыщенность"
-        );
-
-        return "Насыщенность: "+level+"%.";
-    }
-
-    if(/оттенок|цветовой тон/.test(text)){
-
-        const degree=clamp(amount(text,15),-360,360);
-
-        applyFilterString(
-
-            "hue-rotate("+degree+"deg)",
-
-            "535 AI: изменение оттенка"
-        );
-
-        return "Цветовой тон изменён на "+degree+"°.";
-    }
-
-    if(/черно.?бел|обесцвет|монохром/.test(text)){
-
-        effect("gray");
-
-        return "Применён чёрно-белый фильтр.";
-    }
-
-    if(/резк|четк/.test(text)){
-
-        effect("sharp");
-
-        return "Применено повышение резкости.";
-    }
-
-    if(/негатив|инвертир/.test(text)){
-
-        effect("negative");
-
-        return "Цвета инвертированы.";
-    }
-
-    if(/сепи|старинн/.test(text)){
-
-        effect("sepia");
-
-        return "Применена сепия.";
-    }
-
-    if(/тепл/.test(text)){
-
-        effect("warm");
-
-        return "Применён тёплый фильтр.";
-    }
-
-    if(/холод/.test(text)){
-
-        effect("cold");
-
-        return "Применён холодный фильтр.";
-    }
-
-    if(/виньет/.test(text)){
-
-        effect("vignette");
-
-        return "Добавлена виньетка.";
-    }
-
-    if(/пиксел/.test(text)){
-
-        effect("pixel");
-
-        return "Применена пикселизация.";
-    }
-
-    if(/добавь шум|зернист/.test(text)){
-
-        effect("noise");
-
-        return "Добавлен эффект зернистости.";
-    }
-
-    if(/размыт|размой/.test(text)){
-
-        const value=clamp(amount(text,5),0,50);
-
-        applyFilterString(
-
-            "blur("+value+"px)",
-
-            "535 AI: размытие"
-        );
-
-        return "Изображение размыто на "+value+" px.";
-    }
-
-    throw new Error(
-        "Не удалось распознать действие: «"+raw+
-        "». Откройте вкладку «Команды»."
-    );
-}
-
-// =====================================================
-// ВЫПОЛНЕНИЕ НЕСКОЛЬКИХ КОМАНД
-// =====================================================
-
-function expandCommands(raw,depth=0){
-
-    if(depth>4){
-
-        throw new Error("Слишком большая вложенность команд.");
-    }
-
-    const key=normalize(raw);
-
-    if(Object.prototype.hasOwnProperty.call(
-        customCommands,key
-    )){
-
-        return expandCommands(
-
-            String(customCommands[key]),
-
-            depth+1
-        );
-    }
-
-    const parts=String(raw)
-
-        .split(
-            /[\n;]+|,\s+(?=[а-яa-z])|\s+(?:а затем|затем|потом|после этого)\s+|\s+и\s+(?=(?:сделай|убери|удали|размой|найди|выдели|создай|добавь|поверни|сохрани|повысь|увеличь|уменьши|примени|обрежь|смягчи|покажи|скрой|замени|исправь|отрази|экспортируй|переименуй|выбери))/i
-        )
-
-        .map(s=>s.trim())
-
-        .filter(Boolean);
-
-    const result=[];
-
-    for(const part of parts){
-
-        const key=normalize(part);
-
-        if(Object.prototype.hasOwnProperty.call(
-            customCommands,key
-        )){
-
-            result.push(
-                ...expandCommands(customCommands[key],depth+1)
-            );
-
-        }else{
-
-            result.push(part);
-        }
-
-        if(result.length>20){
-
-            throw new Error(
-                "Максимум 20 действий за один сценарий."
-            );
-        }
-    }
-
-    return result;
-}
-
-async function run(raw){
-
-    if(busy){
-
-        toast("Дождитесь завершения обработки.");
-
-        return;
-    }
-
-    raw=String(raw).trim();
-
-    if(!raw)return;
-
-    if(raw.length>3000){
-
-        message("Команда слишком длинная.","error");
-
-        return;
-    }
-
-    busy=true;
-
-    stopped=false;
-
-    page("chat");
-
-    A("aiSend").disabled=true;
-
-    A("aiStop").style.display="block";
-
-    message(raw,"user");
-
-    if(A("aiSaveHistory").checked){
-
-        commandHistory.push(raw);
-
-        commandHistory=commandHistory.slice(-100);
-
-        storageSet("535-ai-history",commandHistory);
-    }
-
-    const started=performance.now();
-
-    let completed=0;
-
-    try{
-
-        status("Разбираю команду…",5);
-
-        const commands=expandCommands(raw);
-
-        if(!commands.length){
-
-            throw new Error("Нет действий для выполнения.");
-        }
-
-        if(commands.length>1){
-
-            message(
-
-                "План обработки:\n"+
-
-                commands.map((cmd,i)=>
-
-                    (i+1)+". "+cmd
-
-                ).join("\n"),
-
-                "system"
-            );
-        }
-
-        const responses=[];
-
-        for(let i=0;i<commands.length;i++){
-
-            checkStop();
-
-            status(
-
-                "Действие "+(i+1)+" из "+commands.length,
-
-                10+Math.round(i/commands.length*75)
-            );
-
-            await wait(
-                A("aiFastMode").checked?0:130
-            );
-
-            const result=await action(commands[i]);
-
-            completed++;
-
-            responses.push("✓ "+result);
-
-            await wait(10);
-        }
-
-        const seconds=(
-
-            (performance.now()-started)/1000
-
-        ).toFixed(2);
-
-        message(
-
-            responses.join("\n")+
-
-            "\n\nВремя выполнения: "+seconds+" сек.",
-
-            "success"
-        );
-
-        status("Обработка завершена",100);
-
-    }catch(error){
-
-        console.error(error);
-
-        let text=error.message||"Ошибка выполнения.";
-
-        if(
-            /fetch|network|wasm|model asset|dynamically imported/i.test(text)
-        ){
-
-            text=
-
-                "Не удалось загрузить нейросеть. "+
-                "Проверьте интернет и запуск через localhost.";
-        }
-
-        if(completed){
-
-            text+="\nУже выполнено действий: "+completed+
-                ". Их можно отменить через Ctrl+Z.";
-        }
-
-        message(text,"error");
-
-        status("Обработка остановлена",0);
-
-    }finally{
-
-        busy=false;
-
-        A("aiCursor").style.display="none";
-
-        A("aiSend").disabled=false;
-
-        A("aiStop").style.display="none";
-
-        activity.style.display="none";
-    }
-}
-
-A("aiSend").onclick=()=>{
-
-    const text=A("aiInput").value;
-
-    A("aiInput").value="";
-
-    run(text);
-};
-
-A("aiInput").addEventListener("keydown",e=>{
-
-    if(e.key==="Enter"&&!e.shiftKey){
-
-        e.preventDefault();
-
-        A("aiSend").click();
-    }
-});
-
-A("aiStop").onclick=()=>{
-
-    stopped=true;
-
-    A("aiStatus").textContent="Останавливаю…";
-};
-
-A("aiApplyBackground").onclick=()=>{
-
-    run("Сделай фон "+A("aiBgColor").value);
-};
-
-document.querySelectorAll("[data-ai]").forEach(button=>{
-
-    button.onclick=()=>run(button.dataset.ai);
-});
-
-// =====================================================
-// ПОЛЬЗОВАТЕЛЬСКИЕ КОМАНДЫ
-// =====================================================
-
-function renderCustom(){
-
-    const list=A("aiCustomList");
-
-    list.replaceChildren();
-
-    const entries=Object.entries(customCommands);
-
-    if(!entries.length){
-
-        const p=document.createElement("p");
-
-        p.textContent="Своих команд пока нет.";
-
-        list.appendChild(p);
-
-        return;
-    }
-
-    for(const [name,code] of entries){
-
-        const card=document.createElement("div");
-
-        card.className="ai-command";
-
-        const title=document.createElement("b");
-
-        title.textContent=name;
-
-        const description=document.createElement("small");
-
-        description.textContent=String(code);
-
-        const launch=document.createElement("button");
-
-        launch.textContent="▶ Выполнить";
-
-        launch.onclick=()=>run(name);
-
-        const remove=document.createElement("button");
-
-        remove.textContent="Удалить";
-
-        remove.className="danger";
-
-        remove.onclick=()=>{
-
-            delete customCommands[name];
-
-            storageSet("535-ai-custom",customCommands);
-
-            renderCustom();
-        };
-
-        card.append(title,description,launch,remove);
-
-        list.appendChild(card);
-    }
-}
-
-A("aiSaveCommand").onclick=()=>{
-
-    const name=normalize(A("aiCustomName").value);
-
-    const code=A("aiCustomCode").value.trim();
-
-    if(
-        !name||
-        !code||
-        name.length>80||
-        code.length>3000||
-        ["__proto__","constructor","prototype"].includes(name)
-    ){
-
-        toast("Проверьте название и содержание команды.");
-
-        return;
-    }
-
-    if(name===normalize(code)){
-
-        toast("Команда не может вызывать саму себя.");
-
-        return;
-    }
-
-    customCommands[name]=code;
-
-    storageSet("535-ai-custom",customCommands);
-
-    A("aiCustomName").value="";
-
-    A("aiCustomCode").value="";
-
-    renderCustom();
-
-    toast("Команда сохранена!");
-};
-
-A("aiClearChat").onclick=()=>{
-
-    A("aiMessages").replaceChildren();
-
-    commandHistory=[];
-
-    storageSet("535-ai-history",[]);
-
-    message("История очищена.");
-};
-
-// =====================================================
-// БЫСТРЫЕ КОМАНДЫ
-// =====================================================
-
-const quick=[
-
-    ["👤 Лица","Найди лица"],
-
-    ["✨ Улучшить","Сделай красиво"],
-
-    ["🪄 Ретушь","Убери морщинки"],
-
-    ["📚 Слои","Раздели на слои"],
-
-    ["✂ Удалить фон","Удали фон"],
-
-    ["🌫 Размыть фон","Размой фон"],
-
-    ["🔵 Синий фон","Сделай фон синим"],
-
-    ["↶ Отмена","Отмени"]
-
-];
-
-quick.forEach(([name,command])=>{
-
-    const button=document.createElement("button");
-
-    button.textContent=name;
-
-    button.onclick=()=>run(command);
-
-    A("aiQuick").appendChild(button);
-});
-
-const examples=[
-
-    "Найди лица",
-
-    "Выбери лицо 1",
-
-    "Убери морщинки",
-
-    "Сделай красиво",
-
-    "Раздели фотографию на слои",
-
-    "Выдели человека",
-
-    "Выдели собаку",
-
-    "Выдели кошку",
-
-    "Выдели автомобиль",
-
-    "Сделай фон синим",
-
-    "Сделай фон #123abc",
-
-    "Сделай фон белым",
-
-    "Размой фон",
-
-    "Удали фон",
-
-    "Повысь яркость на 15",
-
-    "Уменьши яркость на 10",
-
-    "Повысь контраст на 20",
-
-    "Повысь насыщенность на 25",
-
-    "Установи цветовой тон 45",
-
-    "Сделай фотографию черно-белой",
-
-    "Добавь виньетку",
-
-    "Примени сепию",
-
-    "Повысь резкость",
-
-    "Сделай теплее",
-
-    "Сделай холоднее",
-
-    "Обрежь в квадрат",
-
-    "Измени размер 1920 на 1080",
-
-    "Поверни вправо",
-
-    "Отрази горизонтально",
-
-    "Создай новый слой",
-
-    "Дублируй слой",
-
-    "Покажи слои",
-
-    "Выбери слой 1",
-
-    "Установи непрозрачность 65",
-
-    "Добавь текст 535 STUDIO",
-
-    "Сохрани в PNG",
-
-    "Сохрани в JPG",
-
-    "Сохрани проект",
-
-    "Отмени"
-
-];
-
-for(const command of examples){
-
-    const button=document.createElement("button");
-
-    button.className="full";
-
-    button.textContent=command;
-
-    button.onclick=()=>{
-
-        page("chat");
-
-        A("aiInput").value=command;
-
-        A("aiInput").focus();
-    };
-
-    A("aiExamples").appendChild(button);
-}
-
-// =====================================================
-// СОХРАНЕНИЕ НАСТРОЕК
-// =====================================================
-
-const settings=[
-
-    "aiShowCursor",
-
-    "aiFastMode",
-
-    "aiSaveHistory",
-
-    "aiShowBoxes"
-];
-
-for(const id of settings){
-
-    const saved=storageGet("535-"+id,null);
-
-    if(typeof saved==="boolean"){
-
-        A(id).checked=saved;
-    }
-
-    A(id).addEventListener("change",()=>{
-
-        storageSet("535-"+id,A(id).checked);
-
-        drawFaces();
-    });
-}
-
-// =====================================================
-// ЗАПУСК АССИСТЕНТА
-// =====================================================
-
-renderCustom();
-
-message(
-
-    "Здравствуйте! Я 535 AI — локальный помощник "+
-    "графического редактора.\n\n"+
-
-    "Откройте фотографию и напишите, что нужно сделать.\n\n"+
-
-    "Например:\n"+
-    "• Найди лица\n"+
-    "• Убери морщинки\n"+
-    "• Сделай фон синим\n"+
-    "• Раздели фотографию на слои\n\n"+
-
-    "Фотографии обрабатываются на вашем устройстве."
-);
-
-if(commandHistory.length){
-
-    message(
-
-        "Последние команды:\n"+
-
-        commandHistory.slice(-5).map(
-
-            item=>"• "+String(item)
-
-        ).join("\n"),
-
-        "system"
-    );
-}
-
-document.addEventListener("keydown",e=>{
-
-    if(e.ctrlKey&&e.shiftKey&&e.code==="KeyI"){
-
-        e.preventDefault();
-
-        panel.classList.toggle("open");
-
-        if(panel.classList.contains("open")){
-
-            A("aiInput").focus();
-        }
-    }
-});
-// ============================================================
-// 535 PHOTO STUDIO ULTRA AI 3.0
-// NEURAL EDITION
-// Независимый проект от 535
-// ============================================================
-
-const neuralStyle = document.createElement("style");
-
-neuralStyle.textContent = `
-
-#neural535{
-    position:fixed;
-    inset:4% 5%;
-    background:#10131d;
-    border:1px solid #404965;
-    border-radius:22px;
-    color:#e8ecff;
-    z-index:800;
-    box-shadow:0 30px 120px #000c;
-    overflow:hidden;
-    flex-direction:column;
-    display:none;
-}
-
-#neural535.visible{
-    display:flex;
-}
-
-.n535-header{
-    padding:20px 25px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    background:
-        radial-gradient(circle at 10% 0%,#874bff44,transparent 60%),
-        #1a1e2d;
-    border-bottom:1px solid #353d56;
-}
-
-.n535-header h2{
-    margin:0;
-    font-size:20px;
-    letter-spacing:.5px;
-}
-
-.n535-header p{
-    margin:6px 0 0;
-    color:#9eaac8;
-    font-size:12px;
-}
-
-.n535-body{
-    display:grid;
-    grid-template-columns:210px minmax(0,1fr);
-    min-height:0;
-    flex:1;
-}
-
-.n535-nav{
-    background:#171b28;
-    border-right:1px solid #323950;
-    padding:14px;
-    overflow:auto;
-}
-
-.n535-nav button{
-    display:block;
-    text-align:left;
-    width:100%;
-    margin-bottom:7px;
-    padding:13px;
-    border:1px solid transparent;
-    background:transparent;
-    border-radius:10px;
-    font-size:13px;
-}
-
-.n535-nav button:hover{
-    background:#2d344b;
-}
-
-.n535-nav button.selected{
-    background:#42316e;
-    border-color:#7255b6;
-    color:#e4d6ff;
-}
-
-.n535-content{
-    overflow:auto;
-    padding:24px;
-}
-
-.n535-page{
-    display:none;
-}
-
-.n535-page.active{
-    display:block;
-}
-
-.n535-card{
-    padding:18px;
-    border:1px solid #353e56;
-    border-radius:15px;
-    margin-bottom:16px;
-    background:#1b2030;
-}
-
-.n535-card h3{
-    margin:0 0 13px;
-    font-size:16px;
-}
-
-.n535-card p{
-    line-height:1.65;
-    color:#a9b6d4;
-    margin:10px 0;
-}
-
-.n535-card input:not([type=checkbox]),
-.n535-card select,
-.n535-card textarea{
-    width:100%;
-    background:#101522;
-    color:white;
-    border:1px solid #404b69;
-    padding:11px;
-    border-radius:8px;
-    margin:8px 0;
-}
-
-.n535-card textarea{
-    resize:vertical;
-    min-height:100px;
-    font:inherit;
-}
-
-.n535-card button{
-    margin:5px 4px 5px 0;
-}
-
-.n535-primary{
-    background:linear-gradient(120deg,#7948dc,#405fd5);
-    border:1px solid #8865ed;
-    color:white;
-    font-weight:700;
-    padding:11px 16px;
-}
-
-.n535-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:12px;
-}
-
-.n535-preset{
-    min-height:100px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-    border:1px solid #414d6c;
-    background:#252d43;
-    border-radius:14px;
-}
-
-.n535-preset b{
-    font-size:24px;
-}
-
-.n535-preset:hover{
-    background:#443675;
-    border-color:#9d75ff;
-}
-
-.n535-state{
-    display:block;
-    padding:12px;
-    background:#101721;
-    color:#8ce4bd;
-    border-radius:8px;
-    margin-top:10px;
-    line-height:1.6;
-    overflow-wrap:anywhere;
-    white-space:pre-wrap;
-}
-
-.n535-badge{
-    display:inline-block;
-    padding:6px 10px;
-    background:#273d35;
-    border:1px solid #35694d;
-    color:#8ce4bd;
-    border-radius:20px;
-    font-size:11px;
-}
-
-.n535-item{
-    padding:12px;
-    background:#222b3f;
-    border:1px solid #394562;
-    border-radius:9px;
-    margin-bottom:8px;
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    align-items:center;
-}
-
-.n535-item small{
-    display:block;
-    color:#8da0c7;
-    margin-top:5px;
-}
-
-.n535-warning{
-    padding:13px;
-    border-radius:10px;
-    border:1px solid #725534;
-    color:#eac28c;
-    background:#33291e;
-    line-height:1.65;
-}
-
-#n535Compare{
-    max-width:100%;
-    max-height:65vh;
-    display:block;
-    margin:auto;
-    background:#262b38;
-    border-radius:8px;
-}
-
-#n535Open{
-    background:linear-gradient(120deg,#6638ba,#285dae);
-    border-color:#8c6fff;
-    font-weight:700;
-    color:white;
-}
-
-.n535-footer{
-    padding:13px 22px;
-    border-top:1px solid #353c53;
-    background:#171b27;
-    color:#8da0bf;
-    font-size:11px;
-}
-
-@media(max-width:750px){
-
-    #neural535{
-        inset:7px;
-    }
-
-    .n535-body{
-        display:flex;
-        flex-direction:column;
-    }
-
-    .n535-nav{
-        display:flex;
-        overflow:auto;
-        padding:7px;
-        flex-shrink:0;
-    }
-
-    .n535-nav button{
-        width:auto;
-        white-space:nowrap;
-        margin-bottom:0;
-    }
-
-    .n535-content{
-        padding:12px;
-    }
-
-    .n535-header{
-        padding:14px;
-    }
-
-    .n535-header h2{
-        font-size:15px;
-    }
-}
-
-`;
-
-document.head.appendChild(neuralStyle);
-
-// ============================================================
-// ИНТЕРФЕЙС NEURAL EDITION
-// ============================================================
-
-document.title =
-    "535 PHOTO STUDIO ULTRA AI 3.0 — Neural Edition";
-
-if(brand){
-
-    brand.textContent="535 STUDIO • NEURAL 3.0";
-}
-
-const neuralWindow=document.createElement("section");
-
-neuralWindow.id="neural535";
-
-neuralWindow.innerHTML=`
-
-<div class="n535-header">
-
-    <div>
-
-        <h2>✦ 535 NEURAL EDITION 3.0</h2>
-
-        <p>Центр нейросетевых инструментов</p>
-
-    </div>
-
-    <button id="n535Close">✕</button>
-
-</div>
-
-<div class="n535-body">
-
-    <nav class="n535-nav">
-
-        <button class="selected" data-npage="models">
-            🧠 Нейросети
-        </button>
-
-        <button data-npage="objects">
-            👁 Объекты
-        </button>
-
-        <button data-npage="smart">
-            💬 Умный чат
-        </button>
-
-        <button data-npage="library">
-            📚 5000 сценариев
-        </button>
-
-        <button data-npage="presets">
-            ✨ Стили
-        </button>
-
-        <button data-npage="repair">
-            🪄 Восстановление
-        </button>
-
-        <button data-npage="compare">
-            ◐ До и после
-        </button>
-
-        <button data-npage="batch">
-            📁 Пакетная обработка
-        </button>
-
-        <button data-npage="backup">
-            💾 Автосохранение
-        </button>
-
-        <button data-npage="performance">
-            ⚡ Производительность
-        </button>
-
-    </nav>
-
-    <div class="n535-content">
-
-        <section class="n535-page active" id="n535-models">
-
-            <div class="n535-card">
-
-                <h3>Локальная языковая модель</h3>
-
-                <div class="n535-badge">
-                    Без API-ключа
-                </div>
-
-                <p>
-                    Qwen 2.5 составляет план обработки
-                    на основании вашего текстового запроса.
-                </p>
-
-                <select id="n535Device">
-
-                    <option value="wasm">
-                        CPU — максимальная совместимость
-                    </option>
-
-                    <option value="webgpu">
-                        WebGPU — ускорение видеокартой
-                    </option>
-
-                </select>
-
-                <button class="n535-primary" id="n535LoadLLM">
-                    Загрузить языковую модель
-                </button>
-
-                <div class="n535-state" id="n535LLMStatus">
-                    Модель не загружена
-                </div>
-
-            </div>
-
-            <div class="n535-card">
-
-                <h3>Панорамная сегментация DETR</h3>
-
-                <p>
-                    Распознаёт отдельные объекты фотографии
-                    и некоторые элементы окружающей среды.
-                </p>
-
-                <button class="n535-primary" id="n535LoadDETR">
-                    Загрузить модель объектов
-                </button>
-
-                <div class="n535-state" id="n535DETRStatus">
-                    Модель не загружена
-                </div>
-
-            </div>
-
-            <div class="n535-card">
-
-                <h3>Лица и быстрая сегментация</h3>
-
-                <button id="n535LoadFaces">
-                    Загрузить MediaPipe
-                </button>
-
-                <div class="n535-state" id="n535MediaStatus">
-                    Ожидание
-                </div>
-
-            </div>
-
-            <div class="n535-warning">
-
-                Модели могут занимать сотни мегабайт.
-                Для их первоначальной загрузки необходим интернет.
-                Не загружайте все модели одновременно,
-                если на компьютере мало оперативной памяти.
-
-            </div>
-
-        </section>
-
-        <section class="n535-page" id="n535-objects">
-
-            <div class="n535-card">
-
-                <h3>Анализ фотографии</h3>
-
-                <p>
-                    Программа анализирует активный слой.
-                    Перед началом выберите исходную фотографию.
-                </p>
-
-                <button id="n535Analyze" class="n535-primary">
-                    👁 Анализировать фотографию
-                </button>
-
-                <button id="n535SplitAll">
-                    📚 Разделить на слои
-                </button>
-
-                <div id="n535ObjectStatus" class="n535-state">
-                    Анализ ещё не проводился
-                </div>
-
-            </div>
-
-            <div id="n535Detected"></div>
-
-        </section>
-
-        <section class="n535-page" id="n535-smart">
-
-            <div class="n535-card">
-
-                <h3>535 AI — умное планирование</h3>
-
-                <p>
-                    Языковая модель переводит свободное
-                    описание в последовательность поддерживаемых
-                    графических операций.
-                </p>
-
-                <textarea id="n535Prompt"
-                placeholder="Например: сделай портрет красивее, убери морщинки, добавь контраст и сделай белый фон"></textarea>
-
-                <button id="n535Plan" class="n535-primary">
-                    Составить план
-                </button>
-
-                <textarea id="n535PlanText"
-                placeholder="Здесь появится план действий"></textarea>
-
-                <button id="n535ExecutePlan">
-                    ▶ Выполнить план
-                </button>
-
-                <div class="n535-state" id="n535PlanStatus">
-                    Ожидаю запрос
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="n535-page" id="n535-library">
-
-            <div class="n535-card">
-
-                <h3>Библиотека из 5000 сценариев</h3>
-
-                <p>
-                    Параметрические сценарии изменения цвета,
-                    яркости, контрастности и насыщенности.
-                </p>
-
-                <input id="n535Search"
-                placeholder="Поиск сценария или номера">
-
-                <div id="n535LibraryList"></div>
-
-                <button id="n535Prev">← Назад</button>
-
-                <span id="n535PageNumber"></span>
-
-                <button id="n535Next">Далее →</button>
-
-            </div>
-
-        </section>
-
-        <section class="n535-page" id="n535-presets">
-
-            <div class="n535-card">
-
-                <h3>Профессиональные стили обработки</h3>
-
-                <div class="n535-grid" id="n535PresetList"></div>
-
-            </div>
-
-        </section>
-
-        <section class="n535-page" id="n535-repair">
-
-            <div class="n535-card">
-
-                <h3>Нейросетевое восстановление LaMa</h3>
-
-                <p>
-                    Выберите совместимую модель LaMa в формате ONNX.
-                    Поддерживается модель с входами image и mask,
-                    размером 512 × 512.
-                </p>
-
-                <button id="n535ChooseLama">
-                    Открыть модель .onnx
-                </button>
-
-                <input type="file" id="n535LamaFile"
-                accept=".onnx" style="display:none">
-
-                <button id="n535Repair" class="n535-primary">
-                    Восстановить выделенную область
-                </button>
-
-                <button id="n535SimpleRepair">
-                    Простое восстановление без модели
-                </button>
-
-                <div class="n535-state" id="n535LamaStatus">
-                    Модель не загружена
-                </div>
-
-            </div>
-
-            <div class="n535-warning">
-
-                Перед восстановлением выделите ненужный участок
-                прямоугольным инструментом или выберите объект
-                во вкладке анализа.
-
-            </div>
-
-        </section>
-
-        <section class="n535-page" id="n535-compare">
-
-            <div class="n535-card">
-
-                <h3>Сравнение результата</h3>
-
-                <button id="n535Capture">
-                    Запомнить исходное изображение
-                </button>
-
-                <button id="n535RefreshCompare">
-                    Обновить результат
-                </button>
-
-                <p>Перемещайте ползунок для сравнения.</p>
-
-                <input type="range" id="n535CompareRange"
-                min="0" max="100" value="50">
-
-                <canvas id="n535Compare"></canvas>
-
-            </div>
-
-        </section>
-
-        <section class="n535-page" id="n535-batch">
-
-            <div class="n535-card">
-
-                <h3>Обработка нескольких фотографий</h3>
-
-                <button id="n535ChooseBatch">
-                    Выбрать фотографии
-                </button>
-
-                <input type="file" id="n535BatchFiles"
-                multiple accept="image/png,image/jpeg,image/webp"
-                style="display:none">
-
-                <select id="n535BatchStyle">
-
-                    <option value="auto">
-                        Улучшение
-                    </option>
-
-                    <option value="portrait">
-                        Портретная цветокоррекция
-                    </option>
-
-                    <option value="cinema">
-                        Кино
-                    </option>
-
-                    <option value="bw">
-                        Чёрно-белый
-                    </option>
-
-                    <option value="warm">
-                        Тёплый
-                    </option>
-
-                </select>
-
-                <button id="n535BatchRun" class="n535-primary">
-                    Обработать и скачать ZIP
-                </button>
-
-                <div id="n535BatchStatus" class="n535-state">
-                    Фотографии не выбраны
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="n535-page" id="n535-backup">
-
-            <div class="n535-card">
-
-                <h3>Автоматическое сохранение</h3>
-
-                <label>
-
-                    <input type="checkbox" id="n535Autosave">
-
-                    Сохранять проект каждые 60 секунд
-
-                </label>
-
-                <p>
-                    Проект хранится в IndexedDB этого браузера.
-                    Очистка данных браузера удалит локальную копию.
-                </p>
-
-                <button id="n535SaveNow">
-                    Сохранить копию
-                </button>
-
-                <button id="n535Restore">
-                    Восстановить копию
-                </button>
-
-                <div id="n535BackupStatus" class="n535-state">
-                    Ожидание
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="n535-page" id="n535-performance">
-
-            <div class="n535-card">
-
-                <h3>Информация о компьютере</h3>
-
-                <div id="n535Hardware" class="n535-state"></div>
-
-            </div>
-
-            <div class="n535-card">
-
-                <h3>Ускорение работы</h3>
-
-                <button id="n535Turbo">
-                    ⚡ Включить быстрый режим
-                </button>
-
-                <button id="n535ClearMemory">
-                    Очистить кэш анализа
-                </button>
-
-                <button id="n535Unload">
-                    Выгрузить большие модели
-                </button>
-
-                <p>
-                    Быстрый режим отключает визуальные задержки
-                    и анимации ассистента.
-                </p>
-
-            </div>
-
-        </section>
-
-    </div>
-
-</div>
-
-<div class="n535-footer">
-
-    Независимый проект от 535.
-    Не является настоящим Adobe Photoshop.
-
-</div>
-
-`;
-
-document.body.appendChild(neuralWindow);
-
-const nOpen=document.createElement("button");
-
-nOpen.id="n535Open";
-
-nOpen.textContent="🧠 NEURAL";
-
-header.insertBefore(nOpen,openButton);
-
-function neuralPage(name){
-
-    neuralWindow.classList.add("visible");
-
-    neuralWindow.querySelectorAll("[data-npage]")
-        .forEach(button=>{
-
-            button.classList.toggle(
-                "selected",
-                button.dataset.npage===name
-            );
-        });
-
-    neuralWindow.querySelectorAll(".n535-page")
-        .forEach(element=>{
-
-            element.classList.toggle(
-                "active",
-                element.id==="n535-"+name
-            );
-        });
-
-    if(name==="compare"){
-
-        drawComparison();
-    }
-}
-
-nOpen.onclick=()=>neuralPage("models");
-
-A("n535Close").onclick=()=>{
-
-    neuralWindow.classList.remove("visible");
-};
-
-neuralWindow.querySelectorAll("[data-npage]")
-    .forEach(button=>{
-
-        button.onclick=()=>neuralPage(button.dataset.npage);
-    });
-
-// ============================================================
-// УНИВЕРСАЛЬНАЯ ОБРАБОТКА ОШИБОК
-// ============================================================
-
-function neuralStatus(id,text){
-
-    A(id).textContent=text;
-}
-
-let neuralBusy=false;
-
-async function neuralTask(statusId,callback){
-
-    if(neuralBusy||busy){
-
-        toast("Дождитесь завершения текущей операции");
-
-        return;
-    }
-
-    neuralBusy=true;
-
-    try{
-
-        await callback();
-
-    }catch(error){
-
-        console.error(error);
-
-        neuralStatus(
-            statusId,
-            "Ошибка: "+(error.message||"Неизвестная ошибка")
-        );
-
-    }finally{
-
-        neuralBusy=false;
-    }
-}
-
-// ============================================================
-// TRANSFORMERS.JS
-// ============================================================
-
-let transformers535=null;
-
-let llm535=null;
-
-let detr535=null;
-
-let ort535=null;
-
-let lama535=null;
-
-async function loadTransformers535(){
-
-    if(transformers535)return transformers535;
-
-    transformers535=await import(
-        "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2"
-    );
-
-    transformers535.env.allowLocalModels=false;
-
-    transformers535.env.useBrowserCache=true;
-
-    return transformers535;
-}
-
-function loadingProgress535(id){
-
-    return event=>{
-
-        if(event.status==="progress"){
-
-            const percent=Math.round(event.progress||0);
-
-            neuralStatus(
-                id,
-                "Загрузка: "+
-                (event.file||"модель")+
-                "\n"+percent+"%"
-            );
-        }
-
-        if(event.status==="ready"){
-
-            neuralStatus(id,"Модель готова");
-        }
-    };
-}
-
-// ============================================================
-// ЛОКАЛЬНАЯ ЯЗЫКОВАЯ МОДЕЛЬ
-// ============================================================
-
-async function loadLLM535(){
-
-    if(llm535)return llm535;
-
-    const device=A("n535Device").value;
-
-    if(device==="webgpu"&&!navigator.gpu){
-
-        throw new Error(
-            "WebGPU не поддерживается. Выберите CPU."
-        );
-    }
-
-    neuralStatus(
-        "n535LLMStatus",
-        "Загружаю языковую модель…"
-    );
-
-    const lib=await loadTransformers535();
-
-    llm535=await lib.pipeline(
-
-        "text-generation",
-
-        "onnx-community/Qwen2.5-0.5B-Instruct",
-
-        {
-
-            device,
-
-            dtype:"q4",
-
-            progress_callback:loadingProgress535(
-                "n535LLMStatus"
-            )
-        }
-    );
-
-    neuralStatus(
-
-        "n535LLMStatus",
-
-        "✓ Qwen 2.5 загружена.\n"+
-        "Вычислительное устройство: "+device
-    );
-
-    return llm535;
-}
-
-A("n535LoadLLM").onclick=()=>{
-
-    neuralTask("n535LLMStatus",loadLLM535);
-};
-
-// ============================================================
-// ПЛАНИРОВАНИЕ ДЕЙСТВИЙ
-// ============================================================
-
-const allowedOperations535={
-
-    detect_faces:"Найди лица",
-
-    smooth_face:"Убери морщинки",
-
-    enhance:"Сделай красиво",
-
-    sharpen:"Повысь резкость",
-
-    remove_background:"Удали фон",
-
-    blur_background:"Размой фон",
-
-    split_layers:"Раздели на слои",
-
-    contrast:"Повысь контраст на 12",
-
-    brightness:"Повысь яркость на 10",
-
-    darken:"Сделай темнее на 10",
-
-    saturation:"Повысь насыщенность на 12",
-
-    grayscale:"Сделай черно-белой",
-
-    sepia:"Примени сепию",
-
-    warm:"Сделай теплее",
-
-    cold:"Сделай холоднее",
-
-    square:"Обрежь в квадрат",
-
-    vignette:"Добавь виньетку",
-
-    blur:"Размой на 3",
-
-    rotate_left:"Поверни влево",
-
-    rotate_right:"Поверни вправо",
-
-    mirror:"Отрази горизонтально",
-
-    select_person:"Выдели человека",
-
-    select_dog:"Выдели собаку",
-
-    select_cat:"Выдели кошку",
-
-    duplicate:"Дублируй слой",
-
-    blue_background:"Сделай фон синим",
-
-    white_background:"Сделай фон белым",
-
-    red_background:"Сделай фон красным",
-
-    green_background:"Сделай фон зеленым",
-
-    black_background:"Сделай фон черным"
-
-};
-
-async function plan535(prompt){
-
-    if(!prompt.trim()){
-
-        throw new Error("Введите запрос.");
-    }
-
-    const generator=await loadLLM535();
-
-    const operations=Object.keys(allowedOperations535);
-
-    const systemPrompt=
-
-        "You are a photo editor action planner. "+
-        "Understand Russian user requests. "+
-        "Return ONLY a JSON array of operation IDs. "+
-        "Use ONLY these allowed operation IDs: "+
-        operations.join(", ")+". "+
-        "Maximum 10 operations. "+
-        "Never output code or explanations. "+
-        "For unsupported requests return []. "+
-        "Example: make portrait beautiful and remove wrinkles "+
-        '=> ["smooth_face","enhance"].';
-
-    const messages=[
-
-        {
-
-            role:"system",
-
-            content:systemPrompt
-        },
-
-        {
-
-            role:"user",
-
-            content:prompt.slice(0,1300)
-        }
-    ];
-
-    neuralStatus(
-
-        "n535PlanStatus",
-
-        "Языковая модель составляет план…"
-    );
-
-    const result=await generator(
-
-        messages,
-
-        {
-
-            max_new_tokens:140,
-
-            do_sample:false,
-
-            return_full_text:false
-        }
-    );
-
-    const generated=result[0]?.generated_text;
-
-    let output="";
-
-    if(Array.isArray(generated)){
-
-        output=String(
-            generated[generated.length-1]?.content||""
-        );
-
-    }else{
-
-        output=String(generated||"");
-    }
-
-    const match=output.match(/\[[\s\S]*?\]/);
-
-    if(!match){
-
-        throw new Error(
-            "Модель не вернула корректный план. "+
-            "Упростите формулировку запроса."
-        );
-    }
-
-    const ids=JSON.parse(match[0]);
-
-    if(!Array.isArray(ids)||ids.length>10){
-
-        throw new Error("Некорректный формат плана.");
-    }
-
-    const commands=[];
-
-    for(const id of ids){
-
-        if(
-            typeof id!=="string"||
-
-            !Object.prototype.hasOwnProperty.call(
-                allowedOperations535,id
-            )
-        ){
-
-            throw new Error(
-                "Модель предложила неподдерживаемую операцию."
-            );
-        }
-
-        commands.push(allowedOperations535[id]);
-    }
-
-    return commands;
-}
-
-A("n535Plan").onclick=()=>{
-
-    neuralTask("n535PlanStatus",async()=>{
-
-        const prompt=A("n535Prompt").value;
-
-        const commands=await plan535(prompt);
-
-        A("n535PlanText").value=commands.join("\n");
-
-        neuralStatus(
-
-            "n535PlanStatus",
-
-            commands.length
-
-                ?"Составлен план из "+commands.length+
-                 " операций. Проверьте перед запуском."
-
-                :"Не удалось подобрать поддерживаемые действия."
-        );
-    });
-};
-
-A("n535ExecutePlan").onclick=()=>{
-
-    const plan=A("n535PlanText").value.trim();
-
-    if(!plan){
-
-        toast("Сначала составьте план.");
-
-        return;
-    }
-
-    neuralWindow.classList.remove("visible");
-
-    panel.classList.add("open");
-
-    run(plan);
-};
-
-// ============================================================
-// DETR PANOPTIC SEGMENTATION
-// ============================================================
-
-let detected535=[];
-
-let detectedSource535=null;
-
-let selectedMask535=null;
-
-let maskSource535=null;
-
-async function loadDETR535(){
-
-    if(detr535)return detr535;
-
-    neuralStatus(
-        "n535DETRStatus",
-        "Загружаю сегментацию изображений…"
-    );
-
-    const lib=await loadTransformers535();
-
-    detr535=await lib.pipeline(
-
-        "image-segmentation",
-
-        "Xenova/detr-resnet-50-panoptic",
-
-        {
-
-            device:"wasm",
-
-            dtype:"q8",
-
-            progress_callback:loadingProgress535(
-                "n535DETRStatus"
-            )
-        }
-    );
-
-    neuralStatus(
-        "n535DETRStatus",
-        "✓ DETR Panoptic готова к работе."
-    );
-
-    return detr535;
-}
-
-A("n535LoadDETR").onclick=()=>{
-
-    neuralTask("n535DETRStatus",loadDETR535);
-};
-
-A("n535LoadFaces").onclick=()=>{
-
-    neuralTask("n535MediaStatus",async()=>{
-
-        await loadFaceDetector();
-
-        await loadSegmenter();
-
-        neuralStatus(
-            "n535MediaStatus",
-            "✓ Обе модели MediaPipe загружены."
-        );
-    });
-};
-
-const objectTranslation535={
-
-    "person":"Человек",
-
-    "dog":"Собака",
-
-    "cat":"Кошка",
-
-    "car":"Автомобиль",
-
-    "truck":"Грузовик",
-
-    "bus":"Автобус",
-
-    "train":"Поезд",
-
-    "bicycle":"Велосипед",
-
-    "motorcycle":"Мотоцикл",
-
-    "bird":"Птица",
-
-    "horse":"Лошадь",
-
-    "cow":"Корова",
-
-    "sheep":"Овца",
-
-    "boat":"Лодка",
-
-    "chair":"Стул",
-
-    "couch":"Диван",
-
-    "bed":"Кровать",
-
-    "tv":"Телевизор",
-
-    "laptop":"Ноутбук",
-
-    "keyboard":"Клавиатура",
-
-    "mouse":"Мышь",
-
-    "cell phone":"Телефон",
-
-    "tree":"Деревья",
-
-    "tree-merged":"Деревья",
-
-    "grass":"Трава",
-
-    "grass-merged":"Трава",
-
-    "sky":"Небо",
-
-    "sky-other":"Небо",
-
-    "sky-other-merged":"Небо",
-
-    "mountain":"Горы",
-
-    "mountain-merged":"Горы",
-
-    "road":"Дорога",
-
-    "house":"Дом",
-
-    "building-other":"Здание",
-
-    "building-other-merged":"Здание",
-
-    "water-other":"Вода",
-
-    "water-other-merged":"Вода",
-
-    "sea":"Море",
-
-    "sand":"Песок",
-
-    "snow":"Снег",
-
-    "flower":"Цветы",
-
-    "plant":"Растение",
-
-    "potted plant":"Растение",
-
-    "rock":"Камни",
-
-    "rock-merged":"Камни",
-
-    "wall-other-merged":"Стена",
-
-    "floor-other-merged":"Пол",
-
-    "fence":"Забор",
-
-    "bridge":"Мост",
-
-    "bottle":"Бутылка",
-
-    "cup":"Чашка",
-
-    "book":"Книга",
-
-    "clock":"Часы"
-
-};
-
-function translate535(label){
-
-    const key=String(label).toLowerCase();
-
-    return objectTranslation535[key]||label;
-}
-
-async function canvasRaw535(source){
-
-    const lib=await loadTransformers535();
-
-    const small=analysisCanvas(source,1024);
-
-    const image=small.getContext("2d").getImageData(
-
-        0,0,small.width,small.height
-    );
-
-    return new lib.RawImage(
-
-        image.data,
-
-        small.width,
-
-        small.height,
-
-        4
-    );
-}
-
-async function analyze535(){
-
-    const source=current().canvas;
-
-    const model=await loadDETR535();
-
-    neuralStatus(
-
-        "n535ObjectStatus",
-
-        "Сегментация объектов. Подождите…"
-    );
-
-    const raw=await canvasRaw535(source);
-
-    const result=await model(
-
-        raw,
-
-        {
-
-            subtask:"panoptic",
-
-            threshold:.65,
-
-            mask_threshold:.5
-        }
-    );
-
-    if(current().canvas!==source){
-
-        throw new Error(
-            "Во время анализа был изменён активный слой."
-        );
-    }
-
-    const found=[];
-
-    const counters={};
-
-    for(const item of result){
-
-        if(!item.mask)continue;
-
-        const mask=item.mask;
-
-        const channels=mask.channels||
-            Math.round(mask.data.length/(mask.width*mask.height));
-
-        const data=new Uint8Array(mask.width*mask.height);
-
-        let count=0;
-
-        for(let i=0;i<data.length;i++){
-
-            const value=mask.data[i*channels];
-
-            if(value>0){
-
-                data[i]=255;
-
-                count++;
-            }
-        }
-
-        if(count<data.length*.001)continue;
-
-        const originalName=translate535(item.label);
-
-        counters[originalName]=(counters[originalName]||0)+1;
-
-        const name=originalName+" "+counters[originalName];
-
-        found.push({
-
-            name,
-
-            label:item.label,
-
-            score:item.score,
-
-            data,
-
-            width:mask.width,
-
-            height:mask.height,
-
-            area:count/data.length
-        });
-    }
-
-    detected535=found;
-
-    detectedSource535=source;
-
-    selectedMask535=null;
-
-    maskSource535=null;
-
-    displayObjects535();
-
-    neuralStatus(
-
-        "n535ObjectStatus",
-
-        "✓ Обнаружено объектов: "+found.length
-    );
-
-    return found;
-}
-
-function checkObjectSource535(){
-
-    if(current().canvas!==detectedSource535){
-
-        throw new Error(
-            "Выберите исходный слой и повторите анализ."
-        );
-    }
-}
-
-function expandMask535(item){
-
-    const mask=new Uint8Array(W*H);
-
-    for(let y=0;y<H;y++){
-
-        const sy=Math.min(
-
-            item.height-1,
-
-            Math.floor(y*item.height/H)
-        );
-
-        for(let x=0;x<W;x++){
-
-            const sx=Math.min(
-
-                item.width-1,
-
-                Math.floor(x*item.width/W)
-            );
-
-            mask[y*W+x]=item.data[sy*item.width+sx];
-        }
-    }
-
-    return mask;
-}
-
-function makeMaskedCanvas535(source,mask){
-
-    const output=cloneCanvas(source);
-
-    const c=output.getContext("2d");
-
-    const image=c.getImageData(0,0,W,H);
-
-    for(let i=0;i<mask.length;i++){
-
-        if(!mask[i]){
-
-            image.data[i*4+3]=0;
-        }
-    }
-
-    c.putImageData(image,0,0);
-
-    return output;
-}
-
-function isolate535(index){
-
-    checkObjectSource535();
-
-    if(!canAddLayer()){
-
-        throw new Error("Недостаточно памяти для нового слоя.");
-    }
-
-    const item=detected535[index];
-
-    const mask=expandMask535(item);
-
-    const result=makeMaskedCanvas535(
-
-        detectedSource535,mask
-    );
-
-    remember("535 Neural: выделение объекта");
-
-    const layer=makeLayer(item.name,result);
-
-    layers.splice(active+1,0,layer);
-
-    active++;
-
-    refresh();
-
-    toast("Создан слой: "+item.name);
-}
-
-function displayObjects535(){
-
-    const list=A("n535Detected");
-
-    list.replaceChildren();
-
-    detected535.forEach((item,index)=>{
-
-        const card=document.createElement("div");
-
-        card.className="n535-card";
-
-        const name=document.createElement("h3");
-
-        name.textContent=item.name;
-
-        const description=document.createElement("p");
-
-        description.textContent=
-
-            "Площадь: "+
-
-            (item.area*100).toFixed(1)+"% изображения";
-
-        const extract=document.createElement("button");
-
-        extract.textContent="Создать слой";
-
-        extract.onclick=()=>{
-
-            neuralTask("n535ObjectStatus",async()=>{
-
-                isolate535(index);
-
-                neuralStatus(
-
-                    "n535ObjectStatus",
-
-                    "Создан отдельный слой "+item.name
-                );
-            });
-        };
-
-        const remove=document.createElement("button");
-
-        remove.textContent="Подготовить к удалению";
-
-        remove.onclick=()=>{
-
-            neuralTask("n535ObjectStatus",async()=>{
-
-                checkObjectSource535();
-
-                selectedMask535=expandMask535(item);
-
-                maskSource535=current().canvas;
-
-                neuralPage("repair");
-
-                neuralStatus(
-
-                    "n535LamaStatus",
-
-                    "Подготовлена маска: "+item.name+
-                    ". Нажмите «Восстановить»."
-                );
-            });
-        };
-
-        card.append(name,description,extract,remove);
-
-        list.appendChild(card);
-    });
-}
-
-A("n535Analyze").onclick=()=>{
-
-    neuralTask("n535ObjectStatus",analyze535);
-};
-
-// ============================================================
-// РАЗДЕЛЕНИЕ НА ОТДЕЛЬНЫЕ ОБЪЕКТЫ
-// ============================================================
-
-async function splitInstances535(){
-
-    if(
-        !detected535.length||
-
-        detectedSource535!==current().canvas
-    ){
-
-        await analyze535();
-    }
-
-    checkObjectSource535();
-
-    if(!detected535.length){
-
-        throw new Error("Объекты не найдены.");
-    }
-
-    if(!writable()){
-
-        throw new Error("Слой недоступен для редактирования.");
-    }
-
-    const source=current().canvas;
-
-    const originalLayer=current();
-
-    const count=detected535.length+1;
-
-    if(
-
-        layers.length+count>MAX_LAYERS||
-
-        (layers.length+count)*W*H>MAX_TOTAL_PIXELS
-
-    ){
-
-        throw new Error(
-
-            "Недостаточно памяти для "+count+
-
-            " новых слоёв. Уменьшите размер изображения "+
-            "или выделяйте объекты по одному."
-        );
-    }
-
-    const newLayers=[];
-
-    const remaining=new Uint8Array(W*H);
-
-    remaining.fill(255);
-
-    for(let i=0;i<detected535.length;i++){
-
-        const item=detected535[i];
-
-        neuralStatus(
-
-            "n535ObjectStatus",
-
-            "Создаю слой "+(i+1)+" из "+detected535.length+
-            ": "+item.name
-        );
-
-        const mask=expandMask535(item);
-
-        for(let k=0;k<mask.length;k++){
-
-            if(!remaining[k]){
-
-                mask[k]=0;
-
-            }else if(mask[k]){
-
-                remaining[k]=0;
-            }
-        }
-
-        const canvas=makeMaskedCanvas535(source,mask);
-
-        newLayers.push(makeLayer(item.name,canvas));
-
-        await wait(10);
-
-        if(current()!==originalLayer||current().canvas!==source){
-
-            throw new Error(
-                "Исходное изображение изменилось."
-            );
-        }
-    }
-
-    const background=makeMaskedCanvas535(source,remaining);
-
-    newLayers.unshift(
-
-        makeLayer("Остаток фона",background)
-    );
-
-    remember("535 Neural: разделение на объекты");
-
-    current().visible=false;
-
-    current().name="Оригинал • "+current().name;
-
-    layers.splice(active+1,0,...newLayers);
-
-    active+=newLayers.length;
-
-    selection=null;
-
-    refresh();
-
-    neuralStatus(
-
-        "n535ObjectStatus",
-
-        "✓ Создано отдельных слоёв: "+newLayers.length+
-        ". Исходная фотография сохранена скрытым слоем."
-    );
-
-    return newLayers.length;
-}
-
-A("n535SplitAll").onclick=()=>{
-
-    neuralTask("n535ObjectStatus",splitInstances535);
-};
-
-// ============================================================
-// ВОССТАНОВЛЕНИЕ ИЗОБРАЖЕНИЯ LAMA ONNX
-// ============================================================
-
-async function loadORT535(){
-
-    if(ort535)return ort535;
-
-    ort535=await import(
-
-        "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.min.mjs"
-    );
-
-    ort535.env.wasm.wasmPaths=
-
-        "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/";
-
-    ort535.env.wasm.numThreads=1;
-
-    return ort535;
-}
-
-A("n535ChooseLama").onclick=()=>{
-
-    A("n535LamaFile").click();
-};
-
-A("n535LamaFile").onchange=event=>{
-
-    const file=event.target.files[0];
-
-    event.target.value="";
-
-    if(!file)return;
-
-    neuralTask("n535LamaStatus",async()=>{
-
-        neuralStatus(
-            "n535LamaStatus",
-            "Загружаю ONNX-модель…"
-        );
-
-        const lib=await loadORT535();
-
-        const buffer=await file.arrayBuffer();
-
-        const session=await lib.InferenceSession.create(
-
-            buffer,
-
-            {
-
-                executionProviders:["wasm"],
-
-                graphOptimizationLevel:"all"
-            }
-        );
-
-        if(
-
-            !session.inputNames.includes("image")||
-
-            !session.inputNames.includes("mask")
-        ){
-
-            await session.release();
-
-            throw new Error(
-
-                "Нужна совместимая LaMa-модель "+
-                "с входами image и mask."
-            );
-        }
-
-        if(lama535){
-
-            await lama535.release();
-        }
-
-        lama535=session;
-
-        neuralStatus(
-
-            "n535LamaStatus",
-
-            "✓ Модель загружена: "+file.name
-        );
-    });
-};
-
-function getRepairMask535(){
-
-    if(
-
-        selectedMask535&&
-
-        maskSource535===current().canvas&&
-
-        selectedMask535.length===W*H
-    ){
-
-        return selectedMask535;
-    }
-
-    if(!selection){
-
-        throw new Error(
-
-            "Сначала выделите участок фотографии "+
-            "или выберите обнаруженный объект."
-        );
-    }
-
-    const result=new Uint8Array(W*H);
-
-    for(let y=selection.y;y<selection.y+selection.h;y++){
-
-        for(let x=selection.x;x<selection.x+selection.w;x++){
-
-            result[y*W+x]=255;
-        }
-    }
-
-    return result;
-}
-
-async function repairLama535(){
-
-    if(!lama535){
-
-        throw new Error(
-            "Сначала загрузите совместимую модель LaMa ONNX."
-        );
-    }
-
-    if(!writable()){
-
-        throw new Error("Активный слой недоступен.");
-    }
-
-    const source=current().canvas;
-
-    const mask=getRepairMask535();
-
-    const lib=await loadORT535();
-
-    const size=512;
-
-    const count=size*size;
-
-    const inputCanvas=makeCanvas(size,size);
-
-    const inputCtx=inputCanvas.getContext("2d");
-
-    inputCtx.drawImage(source,0,0,size,size);
-
-    const pixels=inputCtx.getImageData(
-
-        0,0,size,size
-    ).data;
-
-    const imageTensor=new Float32Array(count*3);
-
-    const maskTensor=new Float32Array(count);
-
-    for(let y=0;y<size;y++){
-
-        for(let x=0;x<size;x++){
-
-            const k=y*size+x;
-
-            const sx=Math.min(W-1,Math.floor(x*W/size));
-
-            const sy=Math.min(H-1,Math.floor(y*H/size));
-
-            const original=sy*W+sx;
-
-            imageTensor[k]=pixels[k*4]/255;
-
-            imageTensor[count+k]=pixels[k*4+1]/255;
-
-            imageTensor[count*2+k]=pixels[k*4+2]/255;
-
-            maskTensor[k]=mask[original]?1:0;
-        }
-    }
-
-    if(!maskTensor.some(value=>value>0)){
-
-        throw new Error(
-            "Область слишком маленькая для модели 512 × 512."
-        );
-    }
-
-    neuralStatus(
-
-        "n535LamaStatus",
-
-        "Нейросеть восстанавливает изображение…"
-    );
-
-    const feeds={
-
-        image:new lib.Tensor(
-
-            "float32",
-
-            imageTensor,
-
-            [1,3,size,size]
-        ),
-
-        mask:new lib.Tensor(
-
-            "float32",
-
-            maskTensor,
-
-            [1,1,size,size]
-        )
-    };
-
-    const output=await lama535.run(feeds);
-
-    const tensor=output[lama535.outputNames[0]];
-
-    if(
-
-        tensor.dims.length!==4||
-
-        tensor.dims[1]!==3||
-
-        tensor.dims[2]!==size||
-
-        tensor.dims[3]!==size
-    ){
-
-        throw new Error("Неподдерживаемый формат выхода модели.");
-    }
-
-    const prediction=tensor.data;
-
-    const temp=makeCanvas(size,size);
-
-    const t=temp.getContext("2d");
-
-    const resultPixels=t.createImageData(size,size);
-
-    let maximum=0;
-
-    for(let i=0;i<prediction.length;i+=97){
-
-        maximum=Math.max(maximum,prediction[i]);
-    }
-
-    const multiplier=maximum<=1.5?255:1;
-
-    for(let i=0;i<count;i++){
-
-        resultPixels.data[i*4]=
-            prediction[i]*multiplier;
-
-        resultPixels.data[i*4+1]=
-            prediction[count+i]*multiplier;
-
-        resultPixels.data[i*4+2]=
-            prediction[count*2+i]*multiplier;
-
-        resultPixels.data[i*4+3]=255;
-    }
-
-    t.putImageData(resultPixels,0,0);
-
-    if(current().canvas!==source){
-
-        throw new Error("Активный слой изменился.");
-    }
-
-    const full=makeCanvas();
-
-    const f=full.getContext("2d");
-
-    f.imageSmoothingEnabled=true;
-
-    f.imageSmoothingQuality="high";
-
-    f.drawImage(temp,0,0,W,H);
-
-    const restored=f.getImageData(0,0,W,H).data;
-
-    const result=cloneCanvas(source);
-
-    const c=result.getContext("2d");
-
-    const original=c.getImageData(0,0,W,H);
-
-    for(let i=0;i<mask.length;i++){
-
-        if(!mask[i])continue;
-
-        const index=i*4;
-
-        original.data[index]=restored[index];
-
-        original.data[index+1]=restored[index+1];
-
-        original.data[index+2]=restored[index+2];
-
-        original.data[index+3]=255;
-    }
-
-    c.putImageData(original,0,0);
-
-    remember("535 Neural: восстановление LaMa");
-
-    current().canvas=result;
-
-    selection=null;
-
-    selectedMask535=null;
-
-    maskSource535=null;
-
-    refresh();
-
-    neuralStatus(
-
-        "n535LamaStatus",
-
-        "✓ Выделенная область восстановлена нейросетью."
-    );
-}
-
-A("n535Repair").onclick=()=>{
-
-    neuralTask("n535LamaStatus",repairLama535);
-};
-
-A("n535SimpleRepair").onclick=()=>{
-
-    neuralTask("n535LamaStatus",async()=>{
-
-        const result=repairSelection();
-
-        neuralStatus("n535LamaStatus",result);
-    });
-};
-
-// ============================================================
-// 5000 ПАРАМЕТРИЧЕСКИХ СЦЕНАРИЕВ
-// ============================================================
-
-const scenarios535=[];
-
-const sceneFamilies535=[
-
-    "Портрет",
-
-    "Кино",
-
-    "Природа",
-
-    "Закат",
-
-    "Студия",
-
-    "Город",
-
-    "Осень",
-
-    "Лето",
-
-    "Зима",
-
-    "Стиль 535"
-];
-
-for(let i=0;i<5000;i++){
-
-    const family=Math.floor(i/500);
-
-    const variant=i%500;
-
-    const light=85+(variant%25);
-
-    const contrast=90+Math.floor(variant/25);
-
-    const saturation=80+family*6;
-
-    const hue=(family-5)*2;
-
-    scenarios535.push({
-
-        id:i+1,
-
-        name:sceneFamilies535[family]+
-            " • "+String(variant+1).padStart(3,"0"),
-
-        light,
-
-        contrast,
-
-        saturation,
-
-        hue,
-
-        filter:
-
-            `brightness(${light}%) `+
-
-            `contrast(${contrast}%) `+
-
-            `saturate(${saturation}%) `+
-
-            `hue-rotate(${hue}deg)`
-    });
-}
-
-function applyScenario535(index){
-
-    const scenario=scenarios535[index];
-
-    if(!scenario){
-
-        throw new Error("Сценарий не найден.");
-    }
-
-    if(!writable()){
-
-        throw new Error("Слой недоступен.");
-    }
-
-    applyFilterString(
-
-        scenario.filter,
-
-        "535: "+scenario.name
-    );
-
-    return "Применён сценарий №"+
-        scenario.id+" — "+scenario.name;
-}
-
-let libraryPage535=0;
-
-const pageSize535=20;
-
-function renderLibrary535(){
-
-    const query=normalize(A("n535Search").value);
-
-    const results=scenarios535.filter(item=>
-
-        normalize(item.name).includes(query)||
-
-        String(item.id).includes(query)
-    );
-
-    const pages=Math.max(
-
-        1,Math.ceil(results.length/pageSize535)
-    );
-
-    libraryPage535=clamp(libraryPage535,0,pages-1);
-
-    const list=A("n535LibraryList");
-
-    list.replaceChildren();
-
-    const pageItems=results.slice(
-
-        libraryPage535*pageSize535,
-
-        (libraryPage535+1)*pageSize535
-    );
-
-    pageItems.forEach(item=>{
-
-        const row=document.createElement("div");
-
-        row.className="n535-item";
-
-        const text=document.createElement("div");
-
-        const title=document.createElement("b");
-
-        title.textContent="#"+item.id+" "+item.name;
-
-        const details=document.createElement("small");
-
-        details.textContent=
-
-            "Яркость "+item.light+
-
-            " • Контраст "+item.contrast+
-
-            " • Цвет "+item.saturation;
-
-        text.append(title,details);
-
-        const button=document.createElement("button");
-
-        button.textContent="Применить";
-
-        button.onclick=()=>{
-
-            try{
-
-                const result=applyScenario535(item.id-1);
-
-                toast(result);
-
-                neuralWindow.classList.remove("visible");
-
-            }catch(error){
-
-                toast(error.message);
-            }
-        };
-
-        row.append(text,button);
-
-        list.appendChild(row);
-    });
-
-    A("n535PageNumber").textContent=
-
-        (libraryPage535+1)+" / "+pages+
-
-        " • Найдено: "+results.length;
-
-    A("n535Prev").disabled=libraryPage535===0;
-
-    A("n535Next").disabled=libraryPage535>=pages-1;
-}
-
-A("n535Search").oninput=()=>{
-
-    libraryPage535=0;
-
-    renderLibrary535();
-};
-
-A("n535Prev").onclick=()=>{
-
-    libraryPage535--;
-
-    renderLibrary535();
-};
-
-A("n535Next").onclick=()=>{
-
-    libraryPage535++;
-
-    renderLibrary535();
-};
-
-renderLibrary535();
-
-// ============================================================
-// СТИЛИ И ФОТОРЕЖИМЫ
-// ============================================================
-
-const photoPresets535=[
-
-    {
-
-        name:"Портрет PRO",
-
-        icon:"👤",
-
-        commands:
-
-            "Найди лица\n"+
-            "Убери морщинки\n"+
-            "Повысь яркость на 6\n"+
-            "Повысь контраст на 5"
-    },
-
-    {
-
-        name:"Кино",
-
-        icon:"🎬",
-
-        commands:
-
-            "Повысь контраст на 18\n"+
-            "Уменьши насыщенность на 12\n"+
-            "Добавь виньетку"
-    },
-
-    {
-
-        name:"Яркая природа",
-
-        icon:"🌳",
-
-        commands:
-
-            "Повысь насыщенность на 22\n"+
-            "Повысь контраст на 10\n"+
-            "Повысь резкость"
-    },
-
-    {
-
-        name:"Закат",
-
-        icon:"🌅",
-
-        commands:
-
-            "Сделай теплее\n"+
-            "Повысь насыщенность на 17\n"+
-            "Добавь виньетку"
-    },
-
-    {
-
-        name:"Чёрно-белый",
-
-        icon:"◐",
-
-        commands:
-
-            "Сделай черно-белой\n"+
-            "Повысь контраст на 22"
-    },
-
-    {
-
-        name:"Документы",
-
-        icon:"🪪",
-
-        commands:
-
-            "Сделай фон белым\n"+
-            "Повысь яркость на 5"
-    },
-
-    {
-
-        name:"Зимний стиль",
-
-        icon:"❄️",
-
-        commands:
-
-            "Сделай холоднее\n"+
-            "Повысь яркость на 10"
-    },
-
-    {
-
-        name:"Аватар",
-
-        icon:"🟣",
-
-        commands:
-
-            "Сделай красиво\n"+
-            "Обрежь в квадрат\n"+
-            "Измени размер 1080 на 1080"
-    },
-
-    {
-
-        name:"Ретро",
-
-        icon:"📷",
-
-        commands:
-
-            "Примени сепию\n"+
-            "Уменьши контраст на 10\n"+
-            "Добавь виньетку"
-    },
-
-    {
-
-        name:"Студия",
-
-        icon:"💡",
-
-        commands:
-
-            "Сделай фон серым\n"+
-            "Повысь контраст на 8"
-    },
-
-    {
-
-        name:"Социальные сети",
-
-        icon:"📱",
-
-        commands:
-
-            "Сделай красиво\n"+
-            "Повысь насыщенность на 8"
-    },
-
-    {
-
-        name:"535 PREMIUM",
-
-        icon:"💎",
-
-        commands:
-
-            "Сделай красиво\n"+
-            "Повысь контраст на 8\n"+
-            "Добавь виньетку"
-    }
-
-];
-
-for(const preset of photoPresets535){
-
-    const button=document.createElement("button");
-
-    button.className="n535-preset";
-
-    const icon=document.createElement("b");
-
-    icon.textContent=preset.icon;
-
-    const name=document.createElement("span");
-
-    name.textContent=preset.name;
-
-    button.append(icon,name);
-
-    button.onclick=()=>{
-
-        neuralWindow.classList.remove("visible");
-
-        panel.classList.add("open");
-
-        run(preset.commands);
-    };
-
-    A("n535PresetList").appendChild(button);
-}
-
-// ============================================================
-// СРАВНЕНИЕ ДО И ПОСЛЕ
-// ============================================================
-
-let before535=null;
-
-let after535=null;
-
-function capture535(){
-
-    before535=composite();
-
-    after535=null;
-
-    drawComparison();
-
-    toast("Исходное изображение запомнено");
-}
-
-function drawComparison(){
-
-    const canvas=A("n535Compare");
-
-    const c=canvas.getContext("2d");
-
-    if(!before535){
-
-        canvas.width=700;
-
-        canvas.height=300;
-
-        c.fillStyle="#222a3b";
-
-        c.fillRect(0,0,700,300);
-
-        c.fillStyle="#c0cae6";
-
-        c.textAlign="center";
-
-        c.font="18px Arial";
-
-        c.fillText(
-            "Сначала запомните исходное изображение",
-            350,150
-        );
-
-        return;
-    }
-
-    if(!after535){
-
-        after535=composite();
-    }
-
-    const scale=Math.min(
-
-        1,1400/Math.max(before535.width,before535.height)
-    );
-
-    const width=Math.max(
-
-        1,Math.round(before535.width*scale)
-    );
-
-    const height=Math.max(
-
-        1,Math.round(before535.height*scale)
-    );
-
-    canvas.width=width;
-
-    canvas.height=height;
-
-    const boundary=width*
-
-        Number(A("n535CompareRange").value)/100;
-
-    c.drawImage(after535,0,0,width,height);
 
     c.save();
 
-    c.beginPath();
+    c.globalCompositeOperation="destination-in";
 
-    c.rect(0,0,boundary,height);
-
-    c.clip();
-
-    c.drawImage(before535,0,0,width,height);
+    c.drawImage(maskCanvas,0,0);
 
     c.restore();
 
-    c.strokeStyle="#ffffff";
+    remember(
 
-    c.lineWidth=3;
+        cut
 
-    c.beginPath();
+        ?"Вырезать выделение на новый слой"
 
-    c.moveTo(boundary,0);
-
-    c.lineTo(boundary,height);
-
-    c.stroke();
-
-    c.font="bold 22px Arial";
-
-    c.fillStyle="#ffffff";
-
-    c.shadowColor="#000000";
-
-    c.shadowBlur=6;
-
-    c.fillText("ДО",18,35);
-
-    c.textAlign="right";
-
-    c.fillText("ПОСЛЕ",width-18,35);
-}
-
-A("n535Capture").onclick=capture535;
-
-A("n535CompareRange").oninput=drawComparison;
-
-A("n535RefreshCompare").onclick=()=>{
-
-    after535=composite();
-
-    drawComparison();
-};
-
-// ============================================================
-// ПАКЕТНАЯ ОБРАБОТКА ФОТОГРАФИЙ
-// ============================================================
-
-let batch535=[];
-
-A("n535ChooseBatch").onclick=()=>{
-
-    A("n535BatchFiles").click();
-};
-
-A("n535BatchFiles").onchange=event=>{
-
-    batch535=Array.from(event.target.files).slice(0,30);
-
-    neuralStatus(
-
-        "n535BatchStatus",
-
-        "Выбрано фотографий: "+batch535.length
-    );
-};
-
-function blob535(canvas,type="image/jpeg",quality=.94){
-
-    return new Promise((resolve,reject)=>{
-
-        canvas.toBlob(blob=>{
-
-            if(blob){
-
-                resolve(blob);
-
-            }else{
-
-                reject(new Error("Ошибка кодирования изображения."));
-            }
-
-        },type,quality);
-    });
-}
-
-async function batchProcess535(){
-
-    if(!batch535.length){
-
-        throw new Error("Выберите фотографии.");
-    }
-
-    const module=await import(
-
-        "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm"
+        :"Копировать выделение на новый слой"
     );
 
-    const JSZip=module.default;
+    if(cut){
 
-    const zip=new JSZip();
+        const remaining=cloneCanvas(source.canvas);
 
-    const filters={
+        const r=remaining.getContext("2d");
 
-        auto:"brightness(105%) contrast(108%) saturate(110%)",
+        r.globalCompositeOperation="destination-out";
 
-        portrait:"brightness(106%) contrast(103%) saturate(104%)",
+        r.drawImage(maskCanvas,0,0);
 
-        cinema:"contrast(123%) saturate(83%)",
-
-        bw:"grayscale(100%) contrast(115%)",
-
-        warm:"sepia(25%) saturate(130%)"
-    };
-
-    const filter=filters[A("n535BatchStyle").value];
-
-    let completed=0;
-
-    for(let i=0;i<batch535.length;i++){
-
-        const file=batch535[i];
-
-        neuralStatus(
-
-            "n535BatchStatus",
-
-            "Обработка "+(i+1)+" из "+batch535.length+
-            "\n"+file.name
-        );
-
-        if(file.size>35*1024*1024){
-
-            continue;
-        }
-
-        const url=URL.createObjectURL(file);
-
-        try{
-
-            const img=new Image();
-
-            img.src=url;
-
-            await img.decode();
-
-            const scale=Math.min(
-
-                1,
-
-                8192/img.naturalWidth,
-
-                8192/img.naturalHeight,
-
-                Math.sqrt(
-
-                    MAX_PIXELS/
-                    (img.naturalWidth*img.naturalHeight)
-                )
-            );
-
-            const width=Math.max(
-
-                1,Math.floor(img.naturalWidth*scale)
-            );
-
-            const height=Math.max(
-
-                1,Math.floor(img.naturalHeight*scale)
-            );
-
-            const result=makeCanvas(width,height);
-
-            const c=result.getContext("2d");
-
-            if(!("filter" in c)){
-
-                throw new Error(
-                    "Браузер не поддерживает Canvas-фильтры."
-                );
-            }
-
-            c.fillStyle="#ffffff";
-
-            c.fillRect(0,0,width,height);
-
-            c.filter=filter;
-
-            c.drawImage(img,0,0,width,height);
-
-            const blob=await blob535(result);
-
-            const name=file.name
-
-                .replace(/\.[^.]+$/,"")
-
-                .replace(/[\\/:*?"<>|]/g,"_");
-
-            zip.file(
-
-                String(i+1).padStart(2,"0")+
-
-                "_535_"+name+".jpg",
-
-                blob
-            );
-
-            completed++;
-
-            result.width=1;
-
-            result.height=1;
-
-        }finally{
-
-            URL.revokeObjectURL(url);
-        }
-
-        await wait(15);
+        source.canvas=remaining;
     }
 
-    if(!completed){
+    const layer=makeLayer(
 
-        throw new Error("Нет успешно обработанных файлов.");
-    }
+        "Выделение "+layerCounter++,
 
-    neuralStatus(
-
-        "n535BatchStatus",
-
-        "Создаю ZIP-архив…"
+        result
     );
 
-    const archive=await zip.generateAsync({
+    layers.splice(active+1,0,layer);
 
-        type:"blob",
+    active++;
 
-        compression:"STORE"
-    });
-
-    downloadBlob(archive,"535-Photo-Batch.zip");
-
-    neuralStatus(
-
-        "n535BatchStatus",
-
-        "✓ Готово. Обработано фотографий: "+completed
-    );
-}
-
-A("n535BatchRun").onclick=()=>{
-
-    neuralTask("n535BatchStatus",batchProcess535);
-};
-
-// ============================================================
-// INDEXEDDB — АВТОСОХРАНЕНИЕ ПРОЕКТА
-// ============================================================
-
-let saving535=false;
-
-function database535(){
-
-    return new Promise((resolve,reject)=>{
-
-        const request=indexedDB.open("535-Neural-Studio",1);
-
-        request.onupgradeneeded=()=>{
-
-            const db=request.result;
-
-            if(!db.objectStoreNames.contains("projects")){
-
-                db.createObjectStore("projects");
-            }
-        };
-
-        request.onsuccess=()=>resolve(request.result);
-
-        request.onerror=()=>reject(request.error);
-    });
-}
-
-async function saveBackup535(){
-
-    if(saving535||drawing)return;
-
-    saving535=true;
-
-    try{
-
-        const snapshotLayers=layers.map(layer=>({...layer}));
-
-        const project={
-
-            name:docName,
-
-            width:W,
-
-            height:H,
-
-            active,
-
-            date:Date.now(),
-
-            layers:[]
-        };
-
-        for(const layer of snapshotLayers){
-
-            const image=await blob535(
-
-                layer.canvas,"image/png"
-            );
-
-            project.layers.push({
-
-                name:layer.name,
-
-                visible:layer.visible,
-
-                locked:layer.locked,
-
-                opacity:layer.opacity,
-
-                blend:layer.blend,
-
-                aiClass:layer.aiClass,
-
-                image
-            });
-        }
-
-        const db=await database535();
-
-        await new Promise((resolve,reject)=>{
-
-            const transaction=db.transaction(
-
-                "projects","readwrite"
-            );
-
-            transaction.objectStore("projects").put(
-
-                project,"autosave"
-            );
-
-            transaction.oncomplete=resolve;
-
-            transaction.onerror=()=>reject(transaction.error);
-
-            transaction.onabort=()=>reject(transaction.error);
-        });
-
-        db.close();
-
-        neuralStatus(
-
-            "n535BackupStatus",
-
-            "✓ Последнее сохранение: "+
-
-            new Date().toLocaleTimeString("ru-RU")
-        );
-
-    }finally{
-
-        saving535=false;
-    }
-}
-
-async function restoreBackup535(){
-
-    const db=await database535();
-
-    const project=await new Promise((resolve,reject)=>{
-
-        const transaction=db.transaction(
-
-            "projects","readonly"
-        );
-
-        const request=transaction.objectStore(
-
-            "projects"
-        ).get("autosave");
-
-        request.onsuccess=()=>resolve(request.result);
-
-        request.onerror=()=>reject(request.error);
-    });
-
-    db.close();
-
-    if(!project){
-
-        throw new Error("Нет сохранённой копии.");
-    }
-
-    if(
-
-        !Array.isArray(project.layers)||
-
-        !project.layers.length||
-
-        project.layers.length>MAX_LAYERS||
-
-        !validSize(
-
-            project.width,
-
-            project.height,
-
-            project.layers.length
-        )
-    ){
-
-        throw new Error("Повреждённая копия проекта.");
-    }
-
-    if(!replaceAllowed())return;
-
-    const restored=[];
-
-    for(const info of project.layers){
-
-        const img=new Image();
-
-        const url=URL.createObjectURL(info.image);
-
-        try{
-
-            img.src=url;
-
-            await img.decode();
-
-            const c=makeCanvas(
-
-                project.width,
-
-                project.height
-            );
-
-            c.getContext("2d").drawImage(img,0,0);
-
-            restored.push({
-
-                name:info.name,
-
-                visible:info.visible,
-
-                locked:info.locked,
-
-                opacity:info.opacity,
-
-                blend:info.blend,
-
-                aiClass:info.aiClass,
-
-                canvas:c
-            });
-
-        }finally{
-
-            URL.revokeObjectURL(url);
-        }
-    }
-
-    W=project.width;
-
-    H=project.height;
-
-    docName=project.name;
-
-    layers=restored;
-
-    active=clamp(project.active,0,layers.length-1);
-
-    layerCounter=layers.length+1;
-
-    selection=null;
-
-    past=[];
-
-    future=[];
-
-    dirty=true;
-
-    detected535=[];
-
-    detectedSource535=null;
-
-    resetAdjustments();
-
-    fit();
+    clearMagicMask();
 
     refresh();
 
-    neuralStatus(
-
-        "n535BackupStatus",
-
-        "✓ Восстановлена копия от "+
-
-        new Date(project.date).toLocaleString("ru-RU")
-    );
+    toast("Создан отдельный слой из выделения");
 }
 
-A("n535SaveNow").onclick=()=>{
+// ============================================================
+// КОПИРОВАНИЕ И ВЫРЕЗАНИЕ
+// ============================================================
 
-    neuralTask("n535BackupStatus",saveBackup535);
-};
+const originalCopy535=copySelection;
 
-A("n535Restore").onclick=()=>{
+copySelection=function(){
 
-    neuralTask("n535BackupStatus",restoreBackup535);
-};
+    if(!magicActive||!hasMask()){
 
-A("n535Autosave").checked=storageGet(
+        originalCopy535();
 
-    "535-neural-autosave",false
-);
-
-A("n535Autosave").onchange=()=>{
-
-    storageSet(
-
-        "535-neural-autosave",
-
-        A("n535Autosave").checked
-    );
-};
-
-setInterval(()=>{
-
-    if(
-
-        A("n535Autosave").checked&&
-
-        dirty&&
-
-        !busy&&
-
-        !neuralBusy&&
-
-        !drawing&&
-
-        !saving535
-    ){
-
-        saveBackup535().catch(error=>{
-
-            neuralStatus(
-
-                "n535BackupStatus",
-
-                "Ошибка автосохранения: "+error.message
-            );
-        });
+        return;
     }
 
-},60000);
+    clipboard=cloneCanvas(current().canvas);
+
+    const c=clipboard.getContext("2d");
+
+    c.save();
+
+    c.globalCompositeOperation="destination-in";
+
+    c.drawImage(maskCanvas,0,0);
+
+    c.restore();
+
+    toast("Выделенная область скопирована");
+};
+
+const originalCut535=cutSelection;
+
+cutSelection=function(){
+
+    if(!magicActive||!hasMask()){
+
+        originalCut535();
+
+        return;
+    }
+
+    if(!writable())return;
+
+    copySelection();
+
+    removeSelected(false);
+};
+
+const originalClear535=clearSelection;
+
+clearSelection=function(){
+
+    if(magicActive){
+
+        if(hasMask()){
+
+            removeSelected(true);
+
+        }else{
+
+            toast("Сначала выделите цвет");
+        }
+
+        return;
+    }
+
+    originalClear535();
+};
+
+const originalSelectAll535=selectAll;
+
+selectAll=function(){
+
+    if(magicActive){
+
+        selectAllMagic();
+
+        return;
+    }
+
+    originalSelectAll535();
+};
 
 // ============================================================
-// ПРОИЗВОДИТЕЛЬНОСТЬ
+// БЫСТРОЕ УДАЛЕНИЕ БЕЛОГО И ЧЁРНОГО
 // ============================================================
 
-function hardware535(){
+function removeColorPreset(red,green,blue){
 
-    const cores=navigator.hardwareConcurrency||"Неизвестно";
+    if(!writable())return;
 
-    const memory=navigator.deviceMemory
+    if(!magicActive){
 
-        ?navigator.deviceMemory+" ГБ (примерно)"
+        activateMagic(false);
+    }
 
-        :"Браузер не сообщает";
+    const image=current().canvas.getContext("2d")
 
-    const gpu=navigator.gpu
+        .getImageData(0,0,W,H);
 
-        ?"Доступен интерфейс WebGPU"
+    const d=image.data;
 
-        :"WebGPU недоступен";
+    const limit=tolerance();
 
-    const size=Math.round(W*H*4/1024/1024);
+    const maxDistance=limit*limit*3;
 
-    neuralStatus(
+    let mask=new Uint8ClampedArray(W*H);
 
-        "n535Hardware",
+    for(let i=0;i<mask.length;i++){
 
-        "Логические процессоры: "+cores+
+        const index=i*4;
 
-        "\nОперативная память: "+memory+
+        if(d[index+3]===0)continue;
 
-        "\nВидеоускорение: "+gpu+
+        const dr=d[index]-red;
 
-        "\nРазмер документа: "+W+" × "+H+
+        const dg=d[index+1]-green;
 
-        "\nКоличество слоёв: "+layers.length+
+        const db=d[index+2]-blue;
 
-        "\nОдин несжатый слой: около "+size+" МБ"+
+        const distance=dr*dr+dg*dg+db*db;
 
-        "\nРежим: локальная обработка"
-    );
+        if(distance<=maxDistance){
+
+            mask[i]=255;
+        }
+    }
+
+    if(E("w535Smooth").checked){
+
+        mask=smoothSelection(mask);
+    }
+
+    setMagicMask(mask);
+
+    if(hasMask()){
+
+        removeSelected(false);
+
+    }else{
+
+        toast("Подходящие пиксели не найдены");
+    }
 }
 
-A("n535Turbo").onclick=()=>{
-
-    A("aiFastMode").checked=true;
-
-    A("aiShowCursor").checked=false;
-
-    storageSet("535-aiFastMode",true);
-
-    storageSet("535-aiShowCursor",false);
-
-    toast("Быстрый режим включён");
-};
-
-A("n535ClearMemory").onclick=()=>{
-
-    detected535=[];
-
-    detectedSource535=null;
-
-    selectedMask535=null;
-
-    maskSource535=null;
-
-    lastSegmentation=null;
-
-    lastSegmentSource=null;
-
-    faces=[];
-
-    faceSource=null;
-
-    after535=null;
-
-    drawFaces();
-
-    updateFacesList();
-
-    displayObjects535();
-
-    toast("Кэш анализа очищен");
-};
-
-A("n535Unload").onclick=()=>{
-
-    neuralTask("n535Hardware",async()=>{
-
-        if(llm535){
-
-            await llm535.dispose();
-
-            llm535=null;
-        }
-
-        if(detr535){
-
-            await detr535.dispose();
-
-            detr535=null;
-        }
-
-        if(lama535){
-
-            await lama535.release();
-
-            lama535=null;
-        }
-
-        neuralStatus(
-
-            "n535LLMStatus",
-
-            "Модель выгружена"
-        );
-
-        neuralStatus(
-
-            "n535DETRStatus",
-
-            "Модель выгружена"
-        );
-
-        neuralStatus(
-
-            "n535LamaStatus",
-
-            "Модель выгружена"
-        );
-
-        hardware535();
-
-        toast("Большие нейросети выгружены");
-    });
-};
-
-hardware535();
-
 // ============================================================
-// РАСШИРЕНИЕ ЧАТА 535 AI
+// НАЗНАЧЕНИЕ КНОПОК
 // ============================================================
 
-const previousAction535=action;
+E("w535Delete").onclick=()=>removeSelected(true);
 
-action=async function(raw){
+E("w535DeleteTop").onclick=()=>removeSelected(true);
 
-    const text=normalize(raw);
+E("w535Fill").onclick=fillSelected;
 
-    const scenario=text.match(
+E("w535Invert").onclick=invertMagic;
 
-        /(?:сценарий|пресет|стиль)\s*№?\s*(\d+)/
-    );
+E("w535InvertTop").onclick=invertMagic;
 
-    if(scenario){
+E("w535SelectAll").onclick=selectAllMagic;
 
-        const number=Number(scenario[1]);
+E("w535Deselect").onclick=deselect;
 
-        return applyScenario535(number-1);
-    }
+E("w535DeselectTop").onclick=deselect;
 
-    if(
+E("w535Expand").onclick=()=>modifySelection(true);
 
-        /запомни оригинал|сохрани оригинал|запомни исход/.test(text)
-    ){
+E("w535Contract").onclick=()=>modifySelection(false);
 
-        capture535();
+E("w535Feather").onclick=featherMagic;
 
-        return "Исходное изображение запомнено.";
-    }
+E("w535NewLayer").onclick=()=>selectionToLayer(false);
 
-    if(
+E("w535NewLayerTop").onclick=()=>selectionToLayer(false);
 
-        /сравни|до и после/.test(text)
-    ){
+E("w535CutLayer").onclick=()=>selectionToLayer(true);
 
-        after535=composite();
+E("w535RemoveWhite").onclick=()=>{
 
-        neuralPage("compare");
+    removeColorPreset(255,255,255);
+};
 
-        return "Открыто сравнение до и после.";
-    }
+E("w535RemoveBlack").onclick=()=>{
 
-    if(
-
-        /проанализируй объект|найди все объект|распознай объект/.test(text)
-    ){
-
-        const objects=await analyze535();
-
-        if(!objects.length){
-
-            return "Поддерживаемые объекты не обнаружены.";
-        }
-
-        return "Найдены объекты:\n"+
-
-            objects.map((item,index)=>
-
-                (index+1)+". "+item.name
-
-            ).join("\n");
-    }
-
-    if(
-
-        /раздели по объект|кажд.*отдельн.*сло|умное раздел|нейронное раздел/.test(text)
-    ){
-
-        const total=await splitInstances535();
-
-        return "Создано слоёв: "+total+".";
-    }
-
-    const selectObject=text.match(
-
-        /(?:выдели объект|создай слой объекта)\s*(\d+)/
-    );
-
-    if(selectObject){
-
-        const index=Number(selectObject[1])-1;
-
-        if(!detected535[index]){
-
-            throw new Error(
-
-                "Сначала выполните команду «Найди все объекты»."
-            );
-        }
-
-        isolate535(index);
-
-        return "Создан отдельный слой объекта.";
-    }
-
-    const removeObject=text.match(
-
-        /удали объект\s*(\d+)/
-    );
-
-    if(removeObject){
-
-        const index=Number(removeObject[1])-1;
-
-        if(!detected535[index]){
-
-            throw new Error(
-
-                "Сначала выполните анализ объектов."
-            );
-        }
-
-        checkObjectSource535();
-
-        selectedMask535=expandMask535(
-
-            detected535[index]
-        );
-
-        maskSource535=current().canvas;
-
-        await repairLama535();
-
-        return "Объект удалён с помощью модели восстановления.";
-    }
-
-    if(
-
-        /восстанови нейросетью|нейросетевое восстановление/.test(text)
-    ){
-
-        await repairLama535();
-
-        return "Участок восстановлен.";
-    }
-
-    if(
-
-        /включи турбо|максимальная скорость|быстрый режим/.test(text)
-    ){
-
-        A("n535Turbo").click();
-
-        return "Быстрый режим включён.";
-    }
-
-    if(
-
-        /автосохранение|сохрани резервную копию/.test(text)
-    ){
-
-        await saveBackup535();
-
-        return "Резервная копия проекта сохранена.";
-    }
-
-    if(
-
-        /открой нейросети|открой neural/.test(text)
-    ){
-
-        neuralPage("models");
-
-        return "Открыт центр нейросетей.";
-    }
-
-    if(
-
-        /открой стили|покажи стили/.test(text)
-    ){
-
-        neuralPage("presets");
-
-        return "Открыта библиотека стилей.";
-    }
-
-    if(
-
-        /открой библиотеку|покажи 5000/.test(text)
-    ){
-
-        neuralPage("library");
-
-        return "Открыта библиотека из 5000 сценариев.";
-    }
-
-    if(
-
-        /^(умный запрос|нейросеть|спланируй)\s*[:,-]/.test(text)
-    ){
-
-        const prompt=raw.replace(
-
-            /^[^:,-]+[:,-]\s*/,""
-        );
-
-        const commands=await plan535(prompt);
-
-        A("n535PlanText").value=commands.join("\n");
-
-        A("n535Prompt").value=prompt;
-
-        neuralPage("smart");
-
-        return commands.length
-
-            ?"Нейросеть подготовила план. "+
-             "Проверьте его и нажмите «Выполнить»."
-
-            :"Не удалось составить подходящий план.";
-    }
-
-    return await previousAction535(raw);
+    removeColorPreset(0,0,0);
 };
 
 // ============================================================
-// ДОПОЛНИТЕЛЬНЫЕ КНОПКИ ЧАТА
+// МЕНЮ «ВЫДЕЛЕНИЕ»
 // ============================================================
 
-const neuralQuick535=[
+const selectionMenu=document.createElement("div");
 
-    ["🧠 Умный чат",()=>neuralPage("smart")],
+selectionMenu.className="menu";
 
-    ["👁 Объекты",()=>neuralPage("objects")],
+selectionMenu.innerHTML=`
 
-    ["📚 5000",()=>neuralPage("library")],
+    <button id="w535MenuOpen">
+        Выделение
+    </button>
 
-    ["💎 Стили",()=>neuralPage("presets")],
+    <div class="dropdown">
 
-    ["◐ Сравнение",()=>neuralPage("compare")],
+        <button id="w535MenuWand">
 
-    ["🪄 Восстановить",()=>neuralPage("repair")]
+            Волшебная палочка
 
-];
+            <span>W</span>
 
-neuralQuick535.forEach(([name,callback])=>{
+        </button>
 
-    const button=document.createElement("button");
+        <button id="w535MenuEraser">
 
-    button.textContent=name;
+            Волшебный ластик
 
-    button.onclick=callback;
+            <span>Shift+W</span>
 
-    A("aiQuick").appendChild(button);
-});
+        </button>
 
-message(
+        <hr>
 
-    "✦ Обновление 535 NEURAL EDITION 3.0 установлено.\n\n"+
+        <button id="w535MenuAll">
 
-    "Добавлены:\n"+
+            Выделить всё
 
-    "• Локальная языковая модель\n"+
+            <span>Ctrl+A</span>
 
-    "• Распознавание отдельных объектов\n"+
+        </button>
 
-    "• 5000 сценариев цветокоррекции\n"+
+        <button id="w535MenuDeselect">
 
-    "• Подключение LaMa ONNX\n"+
+            Отменить выделение
 
-    "• Пакетная обработка\n"+
+            <span>Ctrl+D</span>
 
-    "• Автоматическое сохранение\n"+
+        </button>
 
-    "• Сравнение до и после\n\n"+
+        <button id="w535MenuInvert">
 
-    "Откройте кнопку NEURAL для настройки.",
+            Инверсия
 
-    "system"
-);
+            <span>Ctrl+Shift+I</span>
+
+        </button>
+
+        <hr>
+
+        <button id="w535MenuExpand">
+
+            Расширить выделение
+
+        </button>
+
+        <button id="w535MenuContract">
+
+            Сжать выделение
+
+        </button>
+
+        <button id="w535MenuFeather">
+
+            Растушёвка
+
+            <span>Shift+F6</span>
+
+        </button>
+
+        <hr>
+
+        <button id="w535MenuLayer">
+
+            На новый слой
+
+            <span>Ctrl+J</span>
+
+        </button>
+
+        <button id="w535MenuCut">
+
+            Вырезать на слой
+
+            <span>Ctrl+Shift+J</span>
+
+        </button>
+
+        <button id="w535MenuRemove">
+
+            Удалить выделенное
+
+            <span>Delete</span>
+
+        </button>
+
+    </div>
+
+`;
+
+const menus=document.querySelector(".menus");
+
+menus.appendChild(selectionMenu);
+
+E("w535MenuOpen").onclick=event=>{
+
+    event.stopPropagation();
+
+    const wasOpen=selectionMenu.classList.contains("open");
+
+    document.querySelectorAll(".menu")
+
+        .forEach(menu=>menu.classList.remove("open"));
+
+    if(!wasOpen){
+
+        selectionMenu.classList.add("open");
+    }
+};
+
+E("w535MenuWand").onclick=()=>activateMagic(false);
+
+E("w535MenuEraser").onclick=()=>activateMagic(true);
+
+E("w535MenuAll").onclick=selectAllMagic;
+
+E("w535MenuDeselect").onclick=deselect;
+
+E("w535MenuInvert").onclick=invertMagic;
+
+E("w535MenuExpand").onclick=()=>modifySelection(true);
+
+E("w535MenuContract").onclick=()=>modifySelection(false);
+
+E("w535MenuFeather").onclick=featherMagic;
+
+E("w535MenuLayer").onclick=()=>selectionToLayer(false);
+
+E("w535MenuCut").onclick=()=>selectionToLayer(true);
+
+E("w535MenuRemove").onclick=()=>removeSelected(true);
 
 // ============================================================
-// КОНЕЦ ОБНОВЛЕНИЯ 535 NEURAL EDITION 3.0
+// ГОРЯЧИЕ КЛАВИШИ
 // ============================================================
+
+document.addEventListener("keydown",event=>{
+
+    if(document.querySelector("dialog[open]"))return;
+
+    if(
+
+        ["INPUT","TEXTAREA","SELECT"].includes(
+
+            document.activeElement.tagName
+        )
+
+    )return;
+
+    const ctrl=event.ctrlKey||event.metaKey;
+
+    const code=event.code;
+
+    if(code==="KeyW"&&!ctrl&&!event.altKey){
+
+        event.preventDefault();
+
+        event.stopImmediatePropagation();
+
+        activateMagic(event.shiftKey);
+
+        return;
+    }
+
+    if(!magicActive)return;
+
+    if(ctrl&&event.shiftKey&&code==="KeyI"){
+
+        event.preventDefault();
+
+        event.stopImmediatePropagation();
+
+        invertMagic();
+
+        return;
+    }
+
+    if(ctrl&&code==="KeyJ"){
+
+        event.preventDefault();
+
+        event.stopImmediatePropagation();
+
+        selectionToLayer(event.shiftKey);
+
+        return;
+    }
+
+    if(ctrl&&code==="KeyD"){
+
+        event.preventDefault();
+
+        event.stopImmediatePropagation();
+
+        deselect();
+
+        return;
+    }
+
+    if(event.shiftKey&&code==="F6"){
+
+        event.preventDefault();
+
+        event.stopImmediatePropagation();
+
+        featherMagic();
+
+        return;
+    }
+
+    if(code==="Delete"||code==="Backspace"){
+
+        event.preventDefault();
+
+        event.stopImmediatePropagation();
+
+        if(hasMask()){
+
+            removeSelected(true);
+        }
+
+        return;
+    }
+
+    if(code==="Escape"){
+
+        event.preventDefault();
+
+        event.stopImmediatePropagation();
+
+        clearMagicMask();
+
+        return;
+    }
+
+},true);
+
+// ============================================================
+// НЕБОЛЬШИЕ УЛУЧШЕНИЯ ДЛЯ ТЕЛЕФОНА
+// ============================================================
+
+const mobileStyle=document.createElement("style");
+
+mobileStyle.textContent=`
+
+@media(max-width:800px){
+
+    .menus{
+        overflow-x:auto;
+        justify-content:flex-start;
+        padding-bottom:3px;
+    }
+
+    .menu{
+        flex-shrink:0;
+    }
+
+    .menu>button{
+        padding:8px 9px;
+        font-size:12px;
+    }
+
+    .sidebar{
+        width:min(320px,92vw);
+    }
+
+    .options{
+        padding:6px 10px;
+    }
+
+    .status{
+        min-height:33px;
+    }
+
+    #w535Panel{
+        scrollbar-width:thin;
+    }
+
+    .w535-mode button{
+        min-width:35px;
+    }
+
+    .stage-hint{
+        display:none;
+    }
+}
+
+`;
+
+document.head.appendChild(mobileStyle);
+
+const about=document.getElementById("aboutDialog");
+
+if(about){
+
+    const heading=about.querySelector("h2");
+
+    if(heading){
+
+        heading.textContent="535 PHOTO STUDIO PRO 2026";
+    }
+
+    const paragraph=about.querySelector("p");
+
+    if(paragraph){
+
+        paragraph.textContent=
+
+            "Версия 2026 • Классический графический редактор";
+    }
+}
+
+setTimeout(()=>{
+
+    toast("535 Studio 2026 • Волшебная палочка — W");
+
+},1800);
 
 })();
-
 </script>
 </body>
 </html>
