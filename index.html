@@ -3635,6 +3635,8 @@ function saveProject(){
                 locked:layer.locked,
                 opacity:layer.opacity,
                 blend:layer.blend,
+                mask:layer.mask?layer.mask.toDataURL():null,
+                fx:layer.fx||null,
                 data:layer.canvas.toDataURL("image/png")
             }))
         };
@@ -3727,7 +3729,14 @@ $("projectInput").onchange=async e=>{
 
             c.getContext("2d").drawImage(img,0,0);
 
+            let mask=null;
+            if(String(info.mask).startsWith("data:image/png;base64,")){
+                const m=new Image();m.src=info.mask;await m.decode();
+                mask=makeCanvas(project.width,project.height);mask.getContext("2d").drawImage(m,0,0);
+            }
+
             loaded.push({
+                mask,fx:info.fx||null,
 
                 name:String(info.name||"Слой").slice(0,100),
 
@@ -6524,6 +6533,227 @@ setTimeout(()=>{
 
 },1800);
 
+})();
+</script>
+
+<style>
+#pro{position:fixed;right:8px;top:90px;width:250px;max-height:70vh;overflow:auto;background:#25272c;color:#eee;border:1px solid #555;border-radius:8px;padding:10px;z-index:900;display:none;font-size:13px}
+#pro button,#proBar button{margin:2px;padding:8px 10px}#pro input[type=range]{width:100%}#pro canvas{touch-action:none;background:#181a1e;width:100%}
+@media(max-width:800px){
+.workspace{flex-direction:column}
+.tools{order:2;width:100%;display:flex;overflow-x:auto;border:0;padding:4px}
+.tools #toolList{display:flex;gap:4px}.tools .tool{width:46px;min-width:46px;height:46px;margin:0;flex-shrink:0}
+.tools .colors{min-width:54px;margin:0 6px}
+#view{touch-action:none}
+#pro{left:0;right:0;bottom:0;top:auto;width:auto;max-height:42vh}
+}
+</style>
+<div id="pro"></div>
+<script>
+(()=>{
+const P=$("pro");
+let pts=[],src=null,offset=null,pick=false,st=null,tr=null,edges=null;
+[["lasso","⬠","Многоугольное лассо"],["magnet","🧲","Магнитное лассо"],["stamp","⎘","Штамп"],["heal","✚","Восстанавливающая кисть"],["mhide","◐","Маска: скрыть"],["mshow","◑","Маска: вернуть"],["ft","⤢","Трансформация"],["fx","✨","Эффекты слоя"],["curves","∿","Кривые и уровни"],["filt","❖","Фильтры и маски"]].forEach(([id,ic,name])=>{
+    tools.push([id,ic,name,""]);
+    const b=document.createElement("button");
+    b.className="tool";b.dataset.tool=id;b.textContent=ic;b.title=name;
+    b.onclick=()=>{
+        cancel();setTool(id);pts=[];
+        if(id==="ft")transform();else if(id==="fx")effects();else if(id==="curves")curves();else if(id==="filt")filters();
+        else if(id==="stamp"||id==="heal"){pick=true;panel(name,'<p>Коснитесь источника (на ПК также Alt+клик), затем рисуйте.</p><button id="again">Новый источник</button>');$("again").onclick=()=>pick=true;}
+        else if(id==="lasso"||id==="magnet"){panel(name,'<p>'+(id==="lasso"?"Ставьте точки":"Ведите вдоль края")+'. Замкните кнопкой или Enter.</p><button id="ok">Замкнуть</button><button id="no">Снять выделение</button>');$("ok").onclick=closeLasso;$("no").onclick=()=>{pts=[];selection=null;refresh();};}
+        render();
+    };
+    $("toolList").appendChild(b);
+});
+function panel(title,html){P.innerHTML="<b>"+title+"</b> <button id='px'>✕</button><div>"+html+"</div>";P.style.display="block";$("px").onclick=()=>{cancel();P.style.display="none";};}
+function cancel(){if(tr){const t=tr;tr=null;if(!t.done){t.layer.canvas=t.img;t.layer.mask=t.mask;past.pop();renderHistory();refresh();}}}
+const slider=(id,label,min,max,v,step=1)=>`<label>${label}<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
+
+/* выделение многоугольником */
+const oldClip=applyClip;
+applyClip=c=>{
+    if(!selection||!selection.path)return oldClip(c);
+    c.beginPath();selection.path.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.clip();
+};
+function closeLasso(){
+    if(pts.length<3)return toast("Нужно минимум 3 точки");
+    const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);
+    selection={x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y,path:pts};pts=[];refresh();
+}
+function snap(p){
+    let best=p,max=900;const r=Math.round(10/zoom)+3,d=edges;
+    const g=(x,y)=>{const i=(y*W+x)*4;return(d[i]+d[i+1]+d[i+2])*d[i+3]/255;};
+    for(let y=Math.max(1,p.y-r|0);y<Math.min(H-1,p.y+r);y++)for(let x=Math.max(1,p.x-r|0);x<Math.min(W-1,p.x+r);x++){
+        const v=Math.abs(g(x+1,y)-g(x-1,y))+Math.abs(g(x,y+1)-g(x,y-1))-Math.hypot(x-p.x,y-p.y)*8;
+        if(v>max){max=v;best={x,y};}
+    }
+    return best;
+}
+const oldRender=render;
+render=function(){
+    oldRender();
+    const path=pts.length?pts:selection&&selection.path;
+    if(!path)return;
+    ctx.save();ctx.beginPath();path.forEach(p=>ctx.lineTo(panX+p.x*zoom,panY+p.y*zoom));if(!pts.length)ctx.closePath();
+    ctx.lineWidth=2;ctx.strokeStyle="#000";ctx.stroke();ctx.setLineDash([5,5]);ctx.strokeStyle="#fff";ctx.stroke();ctx.restore();
+};
+
+/* маски и эффекты слоя */
+function tint(img,color){const t=cloneCanvas(img),c=t.getContext("2d");c.globalCompositeOperation="source-in";c.fillStyle=color;c.fillRect(0,0,t.width,t.height);return t;}
+paintLayer=function(c,l){
+    if(!l.visible)return;
+    let img=l.canvas;
+    if(l.mask){img=cloneCanvas(img);const m=img.getContext("2d");m.globalCompositeOperation="destination-in";m.drawImage(l.mask,0,0,img.width,img.height);}
+    const f=l.fx;
+    if(f){
+        const out=makeCanvas(img.width,img.height),o=out.getContext("2d");
+        if(f.shadow){o.shadowColor="#000c";o.shadowBlur=f.shadow;o.shadowOffsetX=o.shadowOffsetY=f.shadow/2;o.drawImage(img,0,0);}
+        o.shadowOffsetX=o.shadowOffsetY=0;
+        if(f.glow){o.shadowColor=f.color;o.shadowBlur=f.glow;o.drawImage(img,0,0);o.drawImage(img,0,0);}
+        o.shadowColor="transparent";
+        if(f.stroke){const t=tint(img,f.color);for(let a=0;a<24;a++)o.drawImage(t,Math.cos(a*Math.PI/12)*f.stroke,Math.sin(a*Math.PI/12)*f.stroke);}
+        o.drawImage(img,0,0);img=out;
+    }
+    c.save();c.globalAlpha=l.opacity;c.globalCompositeOperation=l.blend;c.drawImage(img,0,0);c.restore();
+};
+function effects(){
+    if(!writable())return;
+    const l=current(),f={shadow:0,glow:0,stroke:0,color:"#2685ff",...l.fx};
+    panel("Эффекты слоя",slider("shadow","Тень",0,60,f.shadow)+slider("glow","Свечение",0,60,f.glow)+slider("stroke","Обводка",0,30,f.stroke)+`<label>Цвет свечения и обводки <input type="color" id="color" value="${f.color}"></label>`);
+    let saved=false;
+    ["shadow","glow","stroke","color"].forEach(k=>$(k).oninput=()=>{
+        if(!saved){remember("Эффекты слоя");saved=true;}
+        const i=layers.indexOf(current());
+        layers[i]={...layers[i],fx:{...f,...layers[i].fx,[k]:k==="color"?$(k).value:+$(k).value}};refresh();
+    });
+}
+
+/* свободная трансформация */
+function transform(){
+    if(!writable())return;
+    remember("Трансформация");
+    const l=current();tr={layer:l,img:l.canvas,mask:l.mask,x:0,y:0};
+    const d=l.canvas.getContext("2d").getImageData(0,0,W,H).data;
+    let a=W,b=H,e=0,f=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]){a=Math.min(a,x);b=Math.min(b,y);e=Math.max(e,x+1);f=Math.max(f,y+1);}
+    tr.cx=e?(a+e)/2:W/2;tr.cy=f?(b+f)/2:H/2;
+    panel("Трансформация",slider("sx","Ширина %",-200,300,100)+slider("sy","Высота %",-200,300,100)+slider("rot","Поворот",-180,180,0)+slider("skew","Наклон",-60,60,0)+'<p>Двигайте объект по холсту.</p><button id="done">Применить</button>');
+    ["sx","sy","rot","skew"].forEach(k=>$(k).oninput=warp);
+    $("done").onclick=()=>{tr.done=true;tr=null;P.style.display="none";setTool("move");};
+}
+function warp(){
+    const f=img=>{const out=makeCanvas(),c=out.getContext("2d");c.translate(tr.cx+tr.x,tr.cy+tr.y);c.rotate($("rot").value*Math.PI/180);c.transform(1,0,Math.tan($("skew").value*Math.PI/180),1,0,0);c.scale($("sx").value/100,$("sy").value/100);c.drawImage(img,-tr.cx,-tr.cy);return out;};
+    tr.layer.canvas=f(tr.img);if(tr.mask)tr.layer.mask=f(tr.mask);refresh();
+}
+
+/* пиксельные операции */
+function commit(base,out,label){
+    const c=editLayer(label);c.save();applyClip(c);c.clearRect(0,0,W,H);c.drawImage(out,0,0);c.restore();refresh();
+}
+function pixels(fn){
+    const out=cloneCanvas(current().canvas),c=out.getContext("2d"),im=c.getImageData(0,0,W,H),d=im.data,s=d.slice();
+    for(let i=0;i<d.length;i+=4)fn(d,i,s,(i/4)%W,i/4/W|0);
+    c.putImageData(im,0,0);return out;
+}
+function curves(){
+    if(!writable())return;
+    const y=[0,64,128,192,255];
+    panel("Кривые и уровни",'<canvas id="cv" width="256" height="256"></canvas><label>Канал <select id="ch"><option value="-1">RGB</option><option value="0">Красный</option><option value="1">Зелёный</option><option value="2">Синий</option></select></label>'+slider("bl","Чёрная точка",0,250,0)+slider("wh","Белая точка",5,255,255)+slider("gm","Гамма",.2,3,1,.05)+'<button id="see">Предпросмотр</button><button id="ok">Применить</button>');
+    const g=$("cv").getContext("2d");
+    const curve=v=>{const i=Math.min(3,v/64|0),x=[0,64,128,192,255],t=(v-x[i])/(x[i+1]-x[i]);return y[i]+(y[i+1]-y[i])*t;};
+    const draw=()=>{g.clearRect(0,0,256,256);g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();y.forEach((v,i)=>g.lineTo(i*64,255-v));g.stroke();g.fillStyle="#2685ff";y.forEach((v,i)=>g.fillRect(Math.min(i*64,248)-4,251-v,12,12));};
+    $("cv").onpointerdown=$("cv").onpointermove=e=>{if(!e.buttons)return;const r=$("cv").getBoundingClientRect(),i=clamp(Math.round((e.clientX-r.left)/r.width*4),0,4);y[i]=clamp(255-(e.clientY-r.top)/r.height*256,0,255);draw();};
+    draw();
+    const make=()=>{const lo=+$("bl").value,hi=Math.max(lo+1,+$("wh").value),ch=+$("ch").value,lut=new Uint8ClampedArray(256);for(let v=0;v<256;v++)lut[v]=curve(255*Math.pow(clamp((v-lo)/(hi-lo),0,1),1/$("gm").value));return pixels((d,i)=>{for(let k=0;k<3;k++)if(ch<0||ch===k)d[i+k]=lut[d[i+k]];});};
+    $("see").onclick=()=>{const l=current(),keep=l.canvas,t=cloneCanvas(keep),c=t.getContext("2d");c.save();applyClip(c);c.clearRect(0,0,W,H);c.drawImage(make(),0,0);c.restore();l.canvas=t;render();l.canvas=keep;};
+    $("ok").onclick=()=>commit(null,make(),"Кривые и уровни");
+}
+const lum=(d,i)=>.3*d[i]+.59*d[i+1]+.11*d[i+2];
+const list={
+"Сепия":(d,i)=>{const v=lum(d,i);d[i]=v*1.15;d[i+1]=v*.95;d[i+2]=v*.72;},
+"Ч/б контраст":(d,i)=>{d[i]=d[i+1]=d[i+2]=(lum(d,i)-128)*1.5+128;},
+"Кино":(d,i)=>{const k=lum(d,i)/255-.5;d[i]+=k*50;d[i+2]-=k*50;},
+"Виньетка":(d,i,s,x,y)=>{const k=1-.7*((x/W-.5)**2+(y/H-.5)**2)*2;for(let n=0;n<3;n++)d[i+n]*=k;},
+"Резкость":(d,i,s,x,y)=>{if(x<1||y<1||x>W-2||y>H-2)return;for(let n=i;n<i+3;n++)d[n]=5*s[n]-s[n-4]-s[n+4]-s[n-W*4]-s[n+W*4];},
+"Пиксели":(d,i,s,x,y)=>{const j=((y-y%12)*W+x-x%12)*4;for(let n=0;n<4;n++)d[i+n]=s[j+n];},
+"Постер":(d,i)=>{for(let n=0;n<3;n++)d[i+n]=Math.round(d[i+n]/64)*64;},
+"Зерно":(d,i)=>{const r=(Math.random()-.5)*45;for(let n=0;n<3;n++)d[i+n]+=r;}
+};
+function filters(){
+    panel("Фильтры",Object.keys(list).map(n=>`<button data-f="${n}">${n}</button>`).join("")+'<hr><b>Маска слоя</b><br><button data-m="add">Добавить</button><button data-m="inv">Инвертировать</button><button data-m="del">Удалить</button>');
+    P.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{if(writable())commit(null,pixels(list[b.dataset.f]),b.dataset.f);});
+    P.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
+        if(!writable())return;const k=b.dataset.m,l=current();if(k==="inv"&&!l.mask)return toast("Сначала добавьте маску");
+        remember("Маска слоя");let m=null;
+        if(k!=="del"){m=makeCanvas();const c=m.getContext("2d");
+            if(k==="add"){c.save();applyClip(c);c.fillRect(0,0,W,H);c.restore();}
+            else{c.fillRect(0,0,W,H);c.globalCompositeOperation="destination-out";c.drawImage(l.mask,0,0);}}
+        layers[active]={...l,mask:m};refresh();
+    });
+}
+
+/* кисти: штамп, восстановление, маска */
+function dab(p){
+    const r=Math.max(2,$("size").value/2),n=Math.ceil(r*2),t=makeCanvas(n,n),c=t.getContext("2d"),x=Math.round(p.x-r),y=Math.round(p.y-r);
+    const grad=c.createRadialGradient(r,r,0,r,r,r);grad.addColorStop(.5,"#000");grad.addColorStop(1,"#0000");
+    if(st.mask){c.fillStyle=grad;c.fillRect(0,0,n,n);}
+    else{
+        c.drawImage(st.from,x+offset.x,y+offset.y,n,n,0,0,n,n);
+        if(tool==="heal"){
+            const a=c.getImageData(0,0,n,n),b=st.from.getContext("2d").getImageData(x,y,n,n).data,d=a.data,sum=[0,0,0];let q=0;
+            for(let i=0;i<d.length;i+=4)if(d[i+3]&&b[i+3]){for(let k=0;k<3;k++)sum[k]+=b[i+k]-d[i+k];q++;}
+            for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)d[i+k]+=sum[k]/(q||1);
+            c.putImageData(a,0,0);
+        }
+        c.globalCompositeOperation="destination-in";c.fillStyle=grad;c.fillRect(0,0,n,n);
+    }
+    const o=st.ctx;o.save();applyClip(o);o.globalAlpha=$("opacity").value/100;if(tool==="mhide")o.globalCompositeOperation="destination-out";o.drawImage(t,x,y);o.restore();
+}
+
+/* жесты и указатель */
+const fingers=new Map();let pinch=null;
+const stop=e=>{e.preventDefault();e.stopImmediatePropagation();};
+view.addEventListener("pointerdown",e=>{
+    const p=point(e);
+    if(e.pointerType==="touch"){fingers.set(e.pointerId,p);if(fingers.size===2){drawing=null;st=null;pinch=null;return stop(e);}}
+    if(!["lasso","magnet","stamp","heal","mhide","mshow","ft"].includes(tool)||spaceDown||e.button)return;
+    stop(e);view.setPointerCapture(e.pointerId);
+    if(tool==="lasso"){if(pts.length>2&&Math.hypot(p.x-pts[0].x,p.y-pts[0].y)*zoom<14)closeLasso();else pts.push({x:p.x,y:p.y});}
+    else if(tool==="magnet"){if(!pts.length){edges=composite().getContext("2d").getImageData(0,0,W,H).data;selection=null;}st={lasso:true};pts.push(snap(p));}
+    else if(tool==="ft"){if(tr)st={move:p,x:tr.x,y:tr.y};}
+    else if(writable()){
+        if(tool[0]==="m"){
+            const l=current();remember("Маска слоя");const m=l.mask?cloneCanvas(l.mask):makeCanvas();
+            if(!l.mask)m.getContext("2d").fillRect(0,0,W,H);
+            layers[active]={...l,mask:m};st={mask:true,ctx:m.getContext("2d")};
+        }else{
+            if(pick||e.altKey){src={x:p.x,y:p.y};offset=null;pick=false;toast("Источник выбран");return;}
+            if(!src)return toast("Сначала выберите источник");
+            offset=offset||{x:Math.round(src.x-p.x),y:Math.round(src.y-p.y)};
+            const from=cloneCanvas(current().canvas);st={from,ctx:editLayer(tool==="stamp"?"Штамп":"Восстановление")};
+        }
+        st.last=p;dab(p);
+    }
+    render();
+},true);
+view.addEventListener("pointermove",e=>{
+    const p=point(e);
+    if(fingers.has(e.pointerId)){
+        fingers.set(e.pointerId,p);
+        if(fingers.size===2){
+            const[a,b]=[...fingers.values()],d=Math.hypot(a.sx-b.sx,a.sy-b.sy)||1,x=(a.sx+b.sx)/2,y=(a.sy+b.sy)/2;
+            if(pinch){const z=clamp(zoom*d/pinch.d,.05,16);panX=x-(pinch.x-panX)*z/zoom;panY=y-(pinch.y-panY)*z/zoom;zoom=z;}
+            pinch={d,x,y};render();return stop(e);
+        }
+    }
+    if(!st)return;stop(e);
+    if(st.lasso){const q=pts[pts.length-1];if(Math.hypot(p.x-q.x,p.y-q.y)*zoom>12)pts.push(snap(p));}
+    else if(st.move){tr.x=st.x+p.x-st.move.x;tr.y=st.y+p.y-st.move.y;warp();}
+    else{const a=st.last,n=Math.ceil(Math.hypot(p.x-a.x,p.y-a.y)/Math.max(1,$("size").value/8));for(let i=1;i<=n;i++)dab({x:a.x+(p.x-a.x)*i/n,y:a.y+(p.y-a.y)*i/n});st.last=p;}
+    render();
+},true);
+["pointerup","pointercancel"].forEach(t=>view.addEventListener(t,e=>{fingers.delete(e.pointerId);pinch=null;if(st){st=null;stop(e);refresh();}},true));
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&pts.length)closeLasso();});
 })();
 </script>
 </body>
